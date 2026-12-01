@@ -47,6 +47,33 @@
         </div>
         <div class="blog-entries">
 
+      <details class="blog-entry blog-entry--pink" id="dev-log-019">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 019</span><span>10.01.26</span></div>
+          <div class="blog-entry__row">
+            <h2>THE WAY THAT YOU MOVE</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>I may have gotten my capsule gang replaced with real character models, but they've been standing around loitering for far too long. I'm also going to have to figure out how to get them some more visual variety once more of them start wandering the shop.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/icCYAd1cSC0AAAAC/q-tip-a-tribe-called-quest.gif" alt="Vivrant thing" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>If the NPCs are going to start wandering the shop, there should probably be some things for them to do, so I spent some time looking through my asset packs for some new furniture. I added some empty shelves across from the singles counter area, an empty bookshelf next to the checkout counter, a TV area in the game room with a small table, couches and sofa chairs, and a game console, and a few high tables with stools across from it that will become a trading area. I also filled the rest of the game room with 18 tables, each with 2 chairs, for kids to play Magic at.</p>
+          <p>Before I get everyone moving and interacting with the new objects, I want to make sure I can actually see what's going on. The shop walls still block my view while in third person and zoomed out, so I had Claude set the camera up to zoom in automatically when a wall would otherwise block your view. After a little tweaking, it works pretty great. Another thing bugging me while testing things til now has been the fact that I can see my own eyeballs and hat brim when in first person view, so I adjusted them to be hidden when the camera switches from third to first.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--two-up" aria-label="Shop and game room" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Gallery/gallery-01.webp" data-lightbox-image><img src="Assets/Gallery/gallery-01.webp" alt="Shop floor" loading="lazy"></a>
+            <a href="Assets/Screenshots/Screenshot 2026-09-30 at 10.27.56 PM.png" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-09-30 at 10.27.56 PM.png" alt="Game room with tables and NPCs" loading="lazy"></a>
+          </div>
+          <p>The characters don't come with sit/stand animations, so I downloaded a few from Mixamo. This required switching the character models from generic to humanoid to work properly with the animations. I added seat anchors to all of the different seats in the shop, from the gaming table chairs to the high table stools, then had Claude apply the animations and get them wired up to use the seat anchors. I had him move one of my NPCs into a chair and fill some of the others with clones to test their seated positions in the different chair styles, since many looked way off. Their stubby little bodies and legs can get a little awkward when sitting, but I got them sorted out.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--two-up" aria-label="Shop and game room" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.03 AM.png" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.03 AM.png" alt="Clone army 1" loading="lazy"></a>
+            <a href="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.22 AM.png" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.22 AM.png" alt="Clone army 2" loading="lazy"></a>
+          </div>
+          <p>Even though I have the asset Dreamteck Splines, I've decided to only use it for certain NPC movement tasks. For basic wandering of the store, I'm using Navmesh and waypoints in areas where I want the NPCs to wander to. I made a basic mesh across the shop's floorplan and added a handful of waypoints around different parts of the shop. I had Claude give them the ability to also interact with each of the chairs in the shop rather than picking a waypoint to walk to.</p>
+          <p>Now that everyone but the Time Wizard and the shop owner are wandering around aimlessly, it's time to give them some rules. If an NPC sits at the gaming tables, they become challengeable and stay in their seat for a certain amount of time. I also made it so if two NPCs sit across from each other at the gaming tables, they become locked in place and no longer challengeable for a certain period of time as if they're playing a game. When the yearly boss NPC sits at the gaming tables, he stays there until challenged. If someone sits in the trade area or the TV area, they stay for a small amount of time and then wander off to another random waypoint or seat in the shop.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--yellow" id="dev-log-018">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 018</span><span>09.30.26</span></div>
