@@ -47,6 +47,27 @@
         </div>
         <div class="blog-entries">
 
+      <details class="blog-entry blog-entry--blue" id="dev-log-020">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 020</span><span>10.02.26</span></div>
+          <div class="blog-entry__row">
+            <h2>WELCOME! ALSO, GET OUT!</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>My NPC clone army is successfully wandering the shop and sitting in the various chairs, playing against each other, and waiting to be challenged. But they never leave, and they don't come from anywhere; they perpetually exist within the empty card shop purgatory I've trapped them in.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/3F8lsZyJTDgAAAAC/the-simpsons-bart-simpson.gif" alt="Hello and goodbye" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>I created a spawn point right outside the front door of the shop, and had Claude set up a script to make 20 wandering NPCs spawn there over time, and removed the existing wanderers from the shop. Each individual NPC will enter the shop and wander randomly for 30 minutes before leaving the store, despawning, and being replaced by a new NPC a few seconds later. The wanderers can also sit and become challengers, or play each other if they sit across from each other. I set it up to spawn them in groups of either one or two at a time, spread out over 6 minutes, with a maximum of 20 wanderers in the shop at any one time, and a maximum of three pairs of two NPCs spawning in at the same time. The pairs of NPCs are guaranteed to sit and play each other at the tables for one game before getting up and doing their own thing for the rest of their time in the shop.</p>
+          <p>I also made it so the yearly boss spawns in the same way, but when he comes in, he wanders normally for a minute or two, then sits in a designated seat in the game room. No other NPCs are allowed to sit in that seat or the one across from it, ensuring the player can always challenge them without having to wait.</p>
+          <p>I spent a bunch of time looking through the Cute Characters clothing, hair, facial expressions, and accessories, making a list of all the pieces I wanted to use in the game for girl and boy models. I gave the list of options for each to Claude and had him make a script that randomly assigns these pieces to the NPCs when they spawn in. I gave him a few parameters like how frequently glasses or hats should appear, etc, and cut him loose. Behold; the little girl clone army is no more.</p>
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+            <iframe src="https://www.youtube-nocookie.com/embed/G3nN97naDVs?list=PLblsev7Zod5Q&amp;index=4&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwrongwaygames.com" title="NPC spawning and store wandering" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p>After getting their appearances randomized, the only thing still static about them is their facial expression. I picked a default smile for each model, and a decent matching 'blink' face, with one or two other happy looking face options to mix in, and told Claude how to implement it. Now everyone spawns in from outside with their own unique style, happily does their thing for half an hour, and leaves like a normal person.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--pink" id="dev-log-019">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 019</span><span>10.01.26</span></div>
