@@ -32,7 +32,7 @@
         <span>Notes from</span>
         <span>The back room.</span>
       </h1>
-      <p class="lede">Stay up on the latest progress as I share dev updates, screenshots, bad GIFs, and scream into the void.</p>
+      <p class="lede">Stay up on the latest progress as I share dev updates, screenshots, bad GIFs, and scream endlessly into the void.</p>
     </header>
 
     
@@ -46,6 +46,25 @@
           <p class="status-note"><span aria-hidden="true"></span> Updated: <time data-updated>10.7.26</time></p>
         </div>
         <div class="blog-entries">
+
+      <details class="blog-entry blog-entry--yellow" id="dev-log-015">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 015</span><span>09.24.26</span></div>
+          <div class="blog-entry__row">
+            <h2>MOAR DECKS PLEZ</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>I've barely touched the tip of the iceberg when it comes to just how many decks you can track down from the '90s era of MtG, and I need a break from messing around with UI screens before my eyes start to bleed.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/LGFCh29rX90AAAAC/ihyd-i-hate-your-deck.gif" alt="I love your deck" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>I used to play countless hours of the <a href="https://mtg.fandom.com/wiki/Magic:_The_Gathering_(MicroProse)" style="text-decoration: underline;">Magic: the Gathering PC game (Duels of the Planeswalkers, or Shandalar to some) developed by MicroProse in 1997</a>, and I know it was a big hit at the time among my friends who played and the greater Magic community. I looked it up and spent some time refreshing my memory about it, since it's been well over 20 years since I last played it or even really thought about it. It turns out, there were 55 different enemies in the game that all had their own unique Magic deck, and 22 more 'play' decks the player could choose from. There's just one issue: the game made up its own special set called the '<a href="https://mtg.fandom.com/wiki/Magic:_The_Gathering_(MicroProse)#Astral_set" style="text-decoration: underline;">Astral Set</a>' that consisted of 12 new Magic cards, specially designed to have RNG-based effects that would work well in a video game.</p>
+          <p>The Astral cards are used in 20 of <a href="https://mtg.wiki/page/Magic:_The_Gathering_(MicroProse)_Preconstructed_Decks" style="text-decoration: underline;">the 77 decks in the game</a>, and it would be a bummer to exclude them from my game, but I'm not sure how I would handle adding the Astral set to the game. For now, I've decided to look at their various effects and try to substitute them with real Magic cards that are as similar as possible for the time being. It would definitely be cool to include the Astral set in the future, but right now it's not much of a priority when a normal game of Magic doesn't even work yet. Here are the substitutions I made for anybody who cares:</p>
+          <img src="Assets/Blog/Shandalar_Substitutions.png" style="margin: 1.5rem 0; width: 100%; height: auto;" alt="Shandalar Astral card substitutions">
+          <p>After having Claude build out all 77 of the decks in the deckbuilder and export them as templates, I had him add a couple more things. First, the AI difficulty decks I had him create back when I set up the bare minimum AI opponent. These 29 decks are only 40 cards each and are limited to creatures, lands, and direct damage spells, so they're all pretty terrible, but that's why I added them &ndash; so I can go in, make changes to them, and replace them. I'm now considering just ditching these in favor of the Shandalar decks, but that seems like sort of a cop out. It's a decision for another time.</p>
+          <p>I was also able to pull 10 complete deck lists from the 1995 book <a href="https://archive.org/details/masteringmagicca0000baxt" style="text-decoration: underline;"><em>Mastering Magic Cards</em></a> by George Baxter, and had Claude build &amp; export them, bringing the total number of deck templates in the game to 186. But those are rookie numbers. We gotta pump those numbers up.</p>
+        </div>
+      </details>
 
       <details class="blog-entry blog-entry--blue" id="dev-log-014">
         <summary>
@@ -62,7 +81,7 @@
           <p>I also plan on implementing an odds system to make sure things like Black Lotuses and Moxes or dual lands can't constantly appear in large numbers, or that the singles aren't a bunch of worthless bulk cards, to try to emulate what it's actually like browsing a real singles counter.</p>
           <p>One of the other open milestones I want to deal with before moving forward is that the decks I've made in the deckbuilder exist in the game as saved decks within the deckbuilder itself, but haven't been converted into deck templates yet for players to unlock and complete. I had Claude convert all of the existing 60 decks into templates to establish a pipeline of deckbuilder deck-to-template deck conversion that we will use to build out the other deck templates I have planned.</p>
           <p>I had taken screenshots of the 8 decklists for the 1996 Pro Tour Collector Set decks from the internet. I knew these printings were more gold bordered and signed cards like the World Championship decks, so I refiltered the Scryfall card database yet again to include them since I missed them last time, pushing the game's card total to 6,792. (Before I had added the Anthologies, World Championship and Pro Tour printings, it was only 6,004). I passed the screenshots to Claude and he quickly made the decks complete with their sideboards in the deckbuilder and exported them as usable templates.</p>
-          <p>The last thing I wanted to add for the day were two special decks that I want to use for the tutorial part of the game. There was a special beginner's box set Wizards released in 1996 called the Rivals Quick Start Set (Introductory Two Player Set in Europe) that included 2 prebuilt decks that weren't meant to be shuffled, and 2 corresponding guide booklets on how to play through a game of Magic turn-by-turn. The decks were called Kazz's Deck and Zakk's Deck. I had Claude build them out the same way and talked through some plans on how to implement the tutorial system into the game.</p>
+          <p>The last thing I wanted to add for the day were two special decks that I want to use for the tutorial part of the game. There was a special beginner's box set Wizards released in 1996 called the <a href="https://mtg.fandom.com/wiki/Rivals_Quick_Start_Set" style="text-decoration: underline;">Rivals Quick Start Set</a> (Introductory Two Player Set in Europe) that included 2 prebuilt decks that weren't meant to be shuffled, and 2 corresponding guide booklets on how to play through a game of Magic turn-by-turn. The decks were called Kazz's Deck and Zakk's Deck. I had Claude build them out the same way and talked through some plans on how to implement the tutorial system into the game.</p>
           <p>It may seem a little weird since it came out in 1996 and the game starts in 1993, but one of the characters is a time traveling wizard. I checked out how many of the cards in those decks were around in 1993: Combined, 99 of the 120 physical cards (82.5%) were around in 1993 &ndash; the rest come from Arabian Nights, Antiquities, and Legends. I can live with players having access to these cards in the game a little early.</p>
           <img src="https://media1.tenor.com/m/IXdQDcFTjm8AAAAC/whatever-southpark.gif" alt="I do what I want" width="100%" height="auto" style="margin: 1.5rem 0;">
         </div>
