@@ -47,11 +47,33 @@
         </div>
         <div class="blog-entries">
 
+      <details class="blog-entry blog-entry--pink" id="dev-log-016">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 016</span><span>09.25.26</span></div>
+          <div class="blog-entry__row">
+            <h2>BOOKS, BARKS, AND BWISHLISTS</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>Today, I continued with adding some more decks I pulled out of books to the game, started setting up the dialogue system so my NPCs can begin to tell me their innermost thoughts, and further refined the singles shopping experience.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/z_cGbKcnn3EAAAAC/the-simpsons-ralph-wiggum.gif" alt="Me fail English?" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>I left off having just added ten decks from the book <em>Mastering Magic Cards</em>, and decided to continue down the list. The most daunting book for deck lists is easily <a href="https://mtg.wiki/page/The_Official_Deckbuilders%27_Guide" style="text-decoration: underline;"><em>The Official Deckbuilder's Guide (1997)</em></a>. It contains 120 different deck lists consisting of cards from Alpha through Tempest. 10 of the decks contain Portal cards, so for now, I've decided to exclude them from the game until I (maybe) include Portal at some point.</p>
+          <p>I was able to find 112 of the book's deck lists on the internet, and added the 102 of them that don't use Portal cards to the game. I also did something I've been wanting to do for a long time, and purchased a copy of the book on eBay. Once it gets here, I'll add the missing 8 decks. With so many decks in one book, I want this item to be a special reward in the game. I've decided it's going to be a reward for beating the Time Wizard's challenge at the end of the campaign. Suddenly unlocking up to 110 new decks to chase once you beat the game should be a nice reason to keep playing in free mode.</p>
+          <p>With that done, I felt like it was time to start exploring one of my other asset store purchases: the dialogue system. First, I replaced the console-based text responses I had implemented earlier with a basic chat window that shows when interacting with NPCs. I want the store to feel more alive, so I looked into what else the asset can do, and decided to add a barking system that allows NPCs to say lines of dialogue randomly as they stand/walk around the shop. I set up some basic lines for each NPC just to test it out.</p>
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+            <iframe src="https://www.youtube-nocookie.com/embed/aLEgcilq1-A?list=PLblsev7Zod5Q&amp;index=4&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwrongwaygames.com" title="Dialogue barking test" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p>I also spent a little time refining the shopping experience. The collection system uses markers that show your discover status for every card, letting you see whether a card is newly discovered, wish listed, or required for a deck template the player has. All of the game markers including the rarity markers were PNGs and looked pixelated, so I had Claude make them out of pure USS. There was also no way to add something to a wish list, so I had Claude implement a right click-to-wishlist feature to the Singles Shopping screen.</p>
+          <p>I'm now having Claude comb through scanned issues of InQuest Magazine on the Internet Archive to pull out all of the decklists it can find. InQuest #0 through #53 came out during the game's scope, and many of the issues are on the archive.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--yellow" id="dev-log-015">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 015</span><span>09.24.26</span></div>
           <div class="blog-entry__row">
-            <h2>MOAR DECKS PLEZ</h2>
+            <h2>MOAR DECKS PLS</h2>
             <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
           </div>
           <p>I've barely touched the tip of the iceberg when it comes to just how many decks you can track down from the '90s era of MtG, and I need a break from messing around with UI screens before my eyes start to bleed.</p>
