@@ -323,8 +323,10 @@ h2 span { color: var(--red); }
 .blog-entry__image-gallery--two-up a { flex-basis: calc((100% - 12px) / 2); }
 .blog-entry__image-gallery--three-up { flex-wrap: nowrap; }
 .blog-entry__image-gallery--three-up a { flex: 1 1 0; min-width: 0; }
-.blog-entry__image-gallery--three-up a:last-child { flex: 0 0 17%; }
-.blog-entry__image-gallery--three-up a:last-child img { aspect-ratio: auto; }
+.blog-entry__image-gallery--portrait-last { flex-wrap: nowrap; }
+.blog-entry__image-gallery--portrait-last a { flex: 1 1 0; min-width: 0; }
+.blog-entry__image-gallery--portrait-last a:last-child { flex: 0 0 17%; }
+.blog-entry__image-gallery--portrait-last a:last-child img { aspect-ratio: auto; }
 .blog-entry__image-gallery img { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; border: 2px solid var(--white); object-fit: contain; }
 
 .footer { display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; grid-template-areas: "logo love top" ". disclaimer disclaimer"; align-items: center; gap: 18px 32px; padding-block: 36px; font-size: 12px; }

@@ -47,6 +47,38 @@
         </div>
         <div class="blog-entries">
 
+      <details class="blog-entry blog-entry--yellow" id="dev-log-024">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 024</span><span>10.12.26</span></div>
+          <div class="blog-entry__row">
+            <h2>I MAKE BOXES NOW</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>The shop is still pretty empty, but it's gotten a lot cooler in the past month. Everybody is moving, looking good, and wandering the store, the basic furniture is in place, the books and magazines are all wired up, and the counters are full of singles. But this place can't pay the bills by selling one card at a time.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/1Ln_h8qs7gYAAAAC/dumpster-fire-flooding.gif" alt="This is my life" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>There's going to be a lot of boxes to make to fill these shelves. My plan for now is to start small: make one booster box in Blender that can open and close. Since every set in the game has booster packs and thus a booster box, I've decided to start in chronological order with the Alpha box.</p>
+          <p>I did some deep diving and found a bunch of reference photos and videos of the box from all angles, while opened and while closed, to get an idea of how they work. I pulled the box dimensions from the internet and started laying out a flat print template for the box skin in InDesign (as if the box were taken apart and unfolded, then laid flat). All 25 of the booster boxes' lids have a fold, usually down the middle, and a die cut section that pops up when the box is opened, turning it into a store display. The first few sets used a die cut in the shape of a Magic card, but they started using unique cuts for each set after Fallen Empires. The first few sets also have a pretty basic packaging design aesthetic compared to the more complex backgrounds and graphics used in later sets, so I'm making them from scratch myself.</p>
+          <p>I spent some time in Photoshop cropping out some of my photo references and straightening them back out into rectangles, then putting them panel by panel into the InDesign template to get everything aligned properly. Then I used those panels as a guide to recreate the box skin piece by piece. I did my best to color match everything, added subtle fold line effects on the edges that fold, tracked down the correct fonts or the closest match that I could, and even simulated the folds on the bottom panel of the box. Since the Beta box's only difference from the Alpha box is the bar code being included on the bottom, I made a second version with the barcode included.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Booster box design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/BoosterBox_Early1.png" data-lightbox-image><img src="Assets/Blog/BoosterBox_Early1.png" alt="Booster box image placeholder 1" loading="lazy"></a>
+            <a href="Assets/Blog/BoosterBox_Early2.png" data-lightbox-image><img src="Assets/Blog/BoosterBox_Early2.png" alt="Booster box image placeholder 2" loading="lazy"></a>
+            <a href="Assets/Blog/BoosterBox_Early3.png" data-lightbox-image><img src="Assets/Blog/BoosterBox_Early3.png" alt="Booster box image placeholder 3" loading="lazy"></a>
+          </div>
+          <p>I provided Claude with the dimensions of the box, several reference images of the opened and closed box, and a basic description of how it should function, and had him create the box model out of one continuous folded plane so the skins will work the way they should. His first attempts were pretty close, but needed revising. The first box seemed like it was made from thin corrugated cardboard, so I had him reduce the thickness to more like a thick paper card stock. Animating the box opening was a challenge since I wanted to make sure the flap doesn't dip into the box contents while it opens, since there will be booster packs inside.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Booster box design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/BoosterBox_Early4.png" data-lightbox-image><img src="Assets/Blog/BoosterBox_Early4.png" alt="Booster box image placeholder 1" loading="lazy"></a>
+            <a href="Assets/Blog/BoosterBox_Early5.png" data-lightbox-image><img src="Assets/Blog/BoosterBox_Early5.png" alt="Booster box image placeholder 2" loading="lazy"></a>
+            <a href="Assets/Blog/BoosterBox_Early6.png" data-lightbox-image><img src="Assets/Blog/BoosterBox_Early6.png" alt="Booster box image placeholder 3" loading="lazy"></a>
+          </div>
+          <p>It took many revisions and fixes to get the animation looking right, get rid of weird clipping issues, fix the speed and timing of everything, and adjust the skin, but I finally have a fully functioning and skinned booster box. Now all I have to do is make 23 more, and then all the booster packs, and the deck boxes, and the deck display boxes, and the gift boxes, and the box sets, and all the shop's non-MtG card boxes, and holy shit what have I done please kill me now.</p>
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+            <iframe src="https://www.youtube-nocookie.com/embed/advYyNtn6C8?list=PLblsev7Zod5Q&amp;index=7&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwrongwaygames.com" title="Animated MtG Alpha Booster Box in Blender" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--blue" id="dev-log-023">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 023</span><span>10.08.26</span></div>
@@ -150,7 +182,7 @@
             <a href="Assets/Screenshots/Screenshot 2026-09-30 at 10.27.56 PM.png" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-09-30 at 10.27.56 PM.png" alt="Game room with tables and NPCs" loading="lazy"></a>
           </div>
           <p>The characters don't come with sit/stand animations, so I downloaded a few from Mixamo. This required switching the character models from generic to humanoid to work properly with the animations. I added seat anchors to all of the different seats in the shop, from the gaming table chairs to the high table stools, then had Claude apply the animations and get them wired up to use the seat anchors. I had him move one of my NPCs into a chair and fill some of the others with clones to test their seated positions in the different chair styles, since many looked way off. Their stubby little bodies and legs can get a little awkward when sitting, but I got them sorted out.</p>
-          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Shop and game room" style="margin-bottom: 1.5rem;">
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--portrait-last" aria-label="Shop and game room" style="margin-bottom: 1.5rem;">
             <a href="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.03 AM.png" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.03 AM.png" alt="Clone army 1" loading="lazy"></a>
             <a href="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.22 AM.png" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-01 at 12.29.22 AM.png" alt="Clone army 2" loading="lazy"></a>
             <a href="Assets/Gallery/gallery-11.webp" data-lightbox-image><img src="Assets/Gallery/gallery-11.webp" alt="Sitting" loading="lazy"></a>
