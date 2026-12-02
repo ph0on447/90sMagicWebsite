@@ -47,6 +47,28 @@
         </div>
         <div class="blog-entries">
 
+      <details class="blog-entry blog-entry--pink" id="dev-log-022">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 022</span><span>10.07.26</span></div>
+          <div class="blog-entry__row">
+            <h2>FLIPPING OUT + WEBSITE???!!1</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>I like the fact that people can flip through scanned copies of InQuest and the Duelist on the Internet Archive. I like it so much, I think I'll add the ability to do it in my game, too. Also, I wonder if I should make a website for the game. <em>(Spoiler: I did)</em></p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/N-VUd4sczeEAAAAC/fail-book.gif" alt="Finger lickin' good" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>I spent some time looking at examples of flipping books and magazines people have shared on YouTube and the asset store, getting an idea of how to implement my own version in the game. I looked up the size of an InQuest magazine, made a page that size in Blender, and duplicated it two more times, moving one over to the left of the other two to look like an open book. I talked through the idea with Claude and it turns out three pages will be all I need to show any number of pages in the game &ndash; two static pages, and the third page that flips in the middle. I had Claude help with the page flipping animation and page curl effect, and spent a while refining it until I was happy.</p>
+          <p>I cleared out the magazine rig's test faces I had been using and exported it to set up in Unity. I had Claude write a script that loads the magazine scans from the Internet Archive and projects them onto the pages, and it works, but loads pretty slowly. You can walk up to a magical floating magazine now and press 'E' to pick it up. It turns towards you and flies into the camera's focal point for better visibility, then you can turn the pages with [ and ]. Pressing 'E' again closes the magazine and puts it back down where it was. I made some decisions about how much the game should load and when to help with the lag issues, and now when a magazine is closed, it only loads the cover pages. Once opened, it begins to load the interior pages, and caches the 3 most recently viewed magazines so they load quickly without clogging up your system storage.</p>
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;">
+            <iframe src="https://www.youtube-nocookie.com/embed/MGDgedNvdjk?list=PLblsev7Zod5Q&amp;index=5&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwrongwaygames.com" title="Flippable InQuest magazine" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p>It's only been about a month and a half and I already have some really cool stuff built with a lot more on the way, and I'm thinking I need to get a solid website up and running for this project. It sucks that I can't distribute the game with others some day, but maybe the Magic community might be interested regardless. I threw together a website functional wireframe a while back but never spent much time filling it with content. I've been throwing some video clips onto a YouTube channel I set up, and added all the videos to the site's media page, as well as a bunch of screenshots for the gallery section. I spent an afternoon making some sweeping changes to the layout and typography of the whole site, standardizing the design system and adjusting odd spacing and alignment issues, and writing or rewriting copy to replace the placeholder text wherever possible.</p>
+          <p>I've also been putting Claude back to work on the Internet Archive lately, scanning the issues of InQuest and the Duelist once again. This time, I have him looking at all of the card price indexes and making a spreadsheet that keeps track of the card price fluctuations over time, to be used in the card shop in the game as the phases change. I want the card prices in the shop to be based on the real prices of the period, so this is perfect.</p>
+          <p>Lastly, I purchased four more assets from the store and added them to the project in Unity. <a href="https://assetstore.unity.com/packages/3d/environments/low-poly-retro-bedroom-244962" style="text-decoration: underline;">Low Poly Retro Bedroom</a> for some of its props, <a href="https://assetstore.unity.com/packages/3d/characters/animals/lowpoly-dog-labrador-222254" style="text-decoration: underline;">LowPoly Dog - Labrador</a> for when I add my Molly pup, <a href="https://assetstore.unity.com/packages/3d/environments/rewind-memory-pro-80s-90s-retro-rooms-environment-pack-177436" style="text-decoration: underline;">Rewind Memory PRO: 80s/90s Retro Rooms Environment Pack</a> for its awesome bedroom and props, and <a href="https://assetstore.unity.com/packages/tools/gui/text-studio-text-animation-for-unity-textmeshpro-ui-toolkit-394000" style="text-decoration: underline;">Text Studio by Impossible Robert</a> for text effects and animations.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--yellow" id="dev-log-021">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 021</span><span>10.03.26</span></div>
