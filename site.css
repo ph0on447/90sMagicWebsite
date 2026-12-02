@@ -323,6 +323,8 @@ h2 span { color: var(--red); }
 .blog-entry__image-gallery--two-up a { flex-basis: calc((100% - 12px) / 2); }
 .blog-entry__image-gallery--three-up { flex-wrap: nowrap; }
 .blog-entry__image-gallery--three-up a { flex: 1 1 0; min-width: 0; }
+.blog-entry__image-gallery--six-up { flex-wrap: nowrap; }
+.blog-entry__image-gallery--six-up a { flex: 1 1 0; min-width: 0; }
 .blog-entry__image-gallery--portrait-last { flex-wrap: nowrap; }
 .blog-entry__image-gallery--portrait-last a { flex: 1 1 0; min-width: 0; }
 .blog-entry__image-gallery--portrait-last a:last-child { flex: 0 0 17%; }
