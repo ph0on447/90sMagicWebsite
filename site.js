@@ -234,13 +234,29 @@ if (gallery) {
 const lightbox = document.querySelector('[data-lightbox]');
 if (lightbox && lightbox.showModal) {
   const lbImg = lightbox.querySelector('img');
+  const closeButton = lightbox.querySelector('.lightbox__close');
   document.querySelectorAll('[data-lightbox-image]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       lbImg.src = link.href;
       lbImg.alt = link.querySelector('img').alt;
+      const naturalSize = link.hasAttribute('data-lightbox-natural-size');
+      lightbox.classList.toggle('lightbox--natural-size', naturalSize);
+      if (naturalSize) {
+        lightbox.scrollTop = 0;
+        lightbox.scrollLeft = 0;
+      }
       lightbox.showModal();
     });
   });
-  lightbox.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (event) => {
+    if (lightbox.classList.contains('lightbox--natural-size')) {
+      const bounds = lightbox.getBoundingClientRect();
+      const clickedOutside = event.clientX < bounds.left || event.clientX > bounds.right
+        || event.clientY < bounds.top || event.clientY > bounds.bottom;
+      if (!clickedOutside && event.target !== closeButton) return;
+    }
+    lightbox.close();
+  });
+  lightbox.addEventListener('close', () => lightbox.classList.remove('lightbox--natural-size'));
 }
