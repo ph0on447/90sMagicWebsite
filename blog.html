@@ -46,6 +46,36 @@
           <p class="status-note"><span aria-hidden="true"></span> Updated: <time data-updated>12.02.26</time></p>
         </div>
         <div class="blog-entries">
+      
+      <details class="blog-entry blog-entry--blue" id="dev-log-029">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 029</span><span>10.29.26</span></div>
+          <div class="blog-entry__row">
+            <h2>BOOSTER PACKS: PART DEUX</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>I have a basic booster pack rig that opens and looks pretty good, photos of all of the fronts and backs for each pack, and a solid template for making the skins. A few hours of Photoshopping and InDesign...ing? later, and I have a full set of 45 exported booster pack skins ready to dance.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/-snkEAaeXA8AAAAd/hot-shots2-charlie-sheen.gif" alt="Hot shot Charlie Sheen" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>The Photoshop work only had one real hiccup since the packs are mostly just a front and back &ndash; the spines. I decided to use a quick and dirty solution to the problem by faking the spines using segments of the pack fronts or backs that have nothing on them, which was easier to do with some than others, so the results are a bit mixed. I spent some time trying to color correct and match contrast/saturation levels between the faces, and tried to pull out any color inconsistencies due to photography lighting, which was mostly an issue in silver metallic areas. All in all, I think they look good enough for what I'm trying to achieve.</p>
+          <p>I duplicated the booster pack rig 44 times in the Blender scene and arranged the packs in a large grid to see everything at once easily, then set up all 45 pack skins. All of them open with the same animation and look pretty amazing, except the rear fins are still all the same metallic silver color, while many of the packs have different colors for their crimped areas. The pack interiors were also still all metallic silver, but the earlier packs should be white.</p>
+          <p>One by one, I went through each alternate fin color with Claude, passing him references of the areas to try to color match. We made a white fin for the early packs, different shades of metallic gold fins for Fourth Edition, Fifth Edition, Chronicles, Visions, and Mirage, a metallic copper fin for the Urza's block sets, and a metallic green fin for Classic Sixth. I also had him change the older pack interiors to white. The silver interiors are accurate for everything else.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Booster box design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Screenshots/Screenshot 2026-10-29 at 2.59.14 PM.jpg" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-29 at 2.59.14 PM.jpg" alt="Booster box image placeholder 1" loading="lazy"></a>
+            <a href="Assets/Screenshots/Screenshot 2026-10-29 at 2.59.49 PM.jpg" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-29 at 2.59.49 PM.jpg" alt="Booster box image placeholder 2" loading="lazy"></a>
+            <a href="Assets/Screenshots/Screenshot 2026-10-29 at 3.00.03 PM.jpg" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-29 at 3.00.03 PM.jpg" alt="Booster box image placeholder 3" loading="lazy"></a>
+          </div>
+          <p>I wanted to tackle one last issue before exporting the packs for Unity &ndash; some of the boosters are going to contain 15 cards, some have 12 cards, and some only have 8. I made a list of which packs contain which card counts and gave it to Claude so he could adjust the corresponding pack spines, and tested them to make sure everything still looked good.</p>
+          <p>With that handled, I exported one pack and placed it on a counter in my Unity scene for testing, then had Claude wire it up to be interactive so you can aim at it, press 'E', bring the pack into focus and open it. There were some issues with face clipping as a result of compression settings during the model export/import, so I had disable compression to get it working the way it did in Blender.</p>
+          <p>Once everything was fixed, I had Claude add all the remaining packs to the shop counters with their respective booster display boxes. After confirming everything was working properly in play mode, I realized the scale of my singles were off compared to the booster packs. I checked and they were indeed too wide, so I had Claude adjust their scale. While he was at it, I made sure to unify the scale of the display boxes as well, so all the card products look correct compared to one another now. I also finally got around to adjusting the counter height to be lower, so it's much easier to see the things inside and on top of them now.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--two-up" aria-label="Shop and game room" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Screenshots/Screenshot 2026-10-28 at 2.28.44 AM.jpg" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-28 at 2.28.44 AM.jpg" alt="Shop floor" loading="lazy"></a>
+            <a href="Assets/Screenshots/Screenshot 2026-10-30 at 3.20.25 PM.jpg" data-lightbox-image><img src="Assets/Screenshots/Screenshot 2026-10-30 at 3.20.25 PM.jpg" alt="Game room with tables and NPCs" loading="lazy"></a>
+          </div>
+          <p>I initially had Claude gate each pack's contents to 8, 12, or 15 random cards from its respective set, using the same card objects from the singles shelves. I spent some time looking up actual pack rarity counts for each set's boosters, and passed a list to Claude. When opening a pack in real life, the reveal order used to be uncommon > rare > common, which is sort of weird and anticlimactic. I'm not sure if I'll keep it this way, but I had Claude force them all to reveal in the order of common > uncommon > rare instead.</p>
+        </div>
+      </details>
 
       <details class="blog-entry blog-entry--pink" id="dev-log-028">
         <summary>
