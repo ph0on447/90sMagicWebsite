@@ -47,6 +47,37 @@
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--yellow" id="dev-log-030">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 030</span><span>10.31.26</span></div>
+          <div class="blog-entry__row">
+            <h2>BOOSTER PACKS: FINI</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>My booster packs are modeled, skinned, and stuffed full of cards. The basic set gating, rarity distribution, and reveal order is set up, but that's just the beginning. We need to get them into their display boxes, work on grabbing them and the opening animation, and figure out what to do with the cards once they're revealed.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/_8Ic1cBh_Q8AAAAC/ka.gif" alt="Yes, Sensei" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>First, I duplicated all the booster packs into piles of 36, 45, and 60, depending on the pack size, arranged into three equal stacks, and moved them into their display boxes. For sets that have multiple alternate booster pack designs, I alternated each variant into the boxes at random, making sure each variant is used evenly so every box has a few of each type. I have them set up to be empty, only spawning cards when opened.</p>
+          <p>I had Claude help with setting up an interaction system for the booster packs, allowing players to grab and open them, and made it so only the top layer of packs can be grabbed until a pack is removed, then the next pack under it becomes interactive. I made a couple more minor tweaks like speeding up the opening animation, adjusting the distance before the interaction is triggered, and lifting the packs higher up inside their boxes since some of the piles sat a bit low.</p>
+          <p>Next, I spent some more time with Claude refining the pack opening animation. The packs still look pretty rigid, so I had him adjust a few things like adding more of a flexing and twisting motion to the panels as they open, and adding a subtle crinkle shader to the pack models in Unity. I showed him photos of an opened booster pack I had lying around as a reference of how the metallic paper has wavy distortion lines and angular crinkle distortions, and he created a shader to resemble those effects. The packs look much thinner and more delicate now instead of rigid like they were before.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Booster box design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/Booster_Ref1.jpg" data-lightbox-image><img src="Assets/Blog/Booster_Ref1.jpg" alt="Booster box image placeholder 1" loading="lazy"></a>
+            <a href="Assets/Blog/Booster_Ref2.jpg" data-lightbox-image><img src="Assets/Blog/Booster_Ref2.jpg" alt="Booster box image placeholder 2" loading="lazy"></a>
+            <a href="Assets/Blog/Booster_Swing.jpg" data-lightbox-image><img src="Assets/Blog/Booster_Swing.jpg" alt="Booster box image placeholder 3" loading="lazy"></a>
+          </div>
+          <p>I made a diagram in InDesign to show Claude what to do with the opened pack once the cards are revealed, since until now, an empty pack wrapper just hangs there in space forever once it's opened, as do the cards inside. My simple solution was just to have the pack swing away off screen and despawn, leaving the cards behind. I made 3 layouts in InDesign showing how I wanted the cards to display as they get clicked through and passed it to Claude. It took some back and forth, but now the whole process works: you walk up, choose a pack, open it, the pack falls away and despawns, you can click through each card, they get moved to their display positions as you do, then despawn and get added to your collection with the final click.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Booster box design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/Cards_8.jpg" data-lightbox-image><img src="Assets/Blog/Cards_8.jpg" alt="Booster box image placeholder 1" loading="lazy"></a>
+            <a href="Assets/Blog/Cards_12.jpg" data-lightbox-image><img src="Assets/Blog/Cards_12.jpg" alt="Booster box image placeholder 2" loading="lazy"></a>
+            <a href="Assets/Blog/Cards_15.jpg" data-lightbox-image><img src="Assets/Blog/Cards_15.jpg" alt="Booster box image placeholder 3" loading="lazy"></a>
+          </div>
+          <p>After testing a bunch of packs, and by testing I mean excitedly opening packs like a giggly little school girl, I realized that I was occasionally getting duplicate cards, or lands where there shouldn't be any. I told Claude which sets had basic lands in booster packs, and how often they should appear based on the real world numbers (including the Arabian Mountain &ndash; the only basic land printed in the Arabian Nights set). I also had him enforce real card rarity odds, like how certain packs could potentiall have no rare, while others could theoretically have up to three in one pack, depending on the set. Lastly, I had him simulate sheet-based card distribution and box logic, so one box won't contain multiple copies of the same rare card, and if you pull something insane from a booster like a Black Lotus, you know you won't get another in the same box, just like in real life.</p>
+          <p>After further giggly school girl testing, the duplicate card issue is gone and the land distribution is way better now. Knowing you can't theoretically buy a box that contains a dozen Black Lotuses sucks, but I want to keep the odds in the game as true to real life as humanly possible.</p>
+          <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 1.5rem 0;"><iframe src="https://www.youtube-nocookie.com/embed/P2xXPWn6gZk?list=PLblsev7Zod5Q&amp;index=11&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fwrongwaygames.com" title="Booster Pack Opening and Card Reveal System" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="origin" allowfullscreen loading="lazy"></iframe></div>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--blue" id="dev-log-029">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 029</span><span>10.29.26</span></div>
