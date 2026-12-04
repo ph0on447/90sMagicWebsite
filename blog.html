@@ -47,6 +47,32 @@
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--pink" id="dev-log-031">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 031</span><span>11.03.26</span></div>
+          <div class="blog-entry__row">
+            <h2>BACK TO BOXES</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>With all of the boosters in the game finished, it's time to move on to deck displays. Several sets sold starter decks which later became tournament packs, there were some preconstructed theme decks, and some Pro Tour and World Championships from 1996-1999. They come in a lot of shapes and sizes, have popup die cuts like the booster boxes, and this time their contents have six sides, too. Fun.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/ZUSLNCYltWAAAAAd/andrew-macias-courtney-friel.gif" alt="So happy" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>I started out the same way as with the booster boxes, looking up photos of the first batch of boxes. There weren't any reliable dimensions out there for these boxes, so I had to estimate them based on the size of the decks contained within. The first six boxes all follow the same layout containing 10 decks in 2 rows of 5, before changing to a larger size and different footprint for the other sets, so I'm starting with those. Using the dimensions of 10 decks in a brick and some photo references, I put together an InDesign template for the Alpha box and passed it to Claude to make in Blender.</p>
+          <p>The first version came out pretty close, but the animation and model needed help as usual. There were some weird geometry issues going on, the usual face clipping issues, and the flap needed more help tucking itself in without curling or bunching up with the clearance being tighter than with the booster boxes. I also filled the box with 10 placeholder decks to make sure the flap cleared them without any clipping issues. I duplicated the box five more times in the Blender scene and moved on to starting the skins.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--four-up" aria-label="Deck box reference and design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/DeckBoxes_Early1.jpg" data-lightbox-image><img src="Assets/Blog/DeckBoxes_Early1.jpg" alt="Early deck box design" loading="lazy"></a>
+            <a href="Assets/Blog/DeckBoxes_EarlyIssues.jpg" data-lightbox-image><img src="Assets/Blog/DeckBoxes_EarlyIssues.jpg" alt="Early edition deck boxes" loading="lazy"></a>
+            <a href="Assets/Blog/DeckBoxes_GeoProblem.jpg" data-lightbox-image><img src="Assets/Blog/DeckBoxes_GeoProblem.jpg" alt="Deck box geometry issue" loading="lazy"></a>
+            <a href="Assets/Blog/DeckBoxes_4thIssue.jpg" data-lightbox-image><img src="Assets/Blog/DeckBoxes_4thIssue.jpg" alt="Fourth Edition deck box" loading="lazy"></a>
+          </div>
+          <p>The first six boxes are for Alpha, Beta, Unlimited, Revised, Fourth, and Ice Age, which are all booster boxes I remade myself, so I decided to do the same for these. Alpha, Beta, Unlimited and Revised all came together pretty quickly as a result. Once I started trying to replicate the reference images I had of Fourth Edition, I realized the box template was suddenly too small. I eventually realized that the deck boxes got larger after Revised Edition &ndash; they all contain 60 cards, but the earlier sets' rulebook was only between 32-38 pages. In later sets, the rulebook grew to 50-60 pages and Wizards had to increase the box depth to accommodate the larger rulebooks, which also changed the footprint of the deck boxes.</p>
+          <p>Simple enough; make a second placeholder deck size, adjust the display box dimensions to be longer, and make a new template for the Fourth and Ice Age skins. After fixing all of that, the skins came together pretty easily since I could reuse everything from the booster boxes. These two boxes both use the same 5-card fan popup die cut, so I used the same method I used for the booster boxes and passed Claude a couple die line references and he handled the rest.</p>
+          <p>The last thing I did was prepare for the rest of the deck boxes. These six are the only ones that hold ten decks &ndash; the rest all contain 12 decks in 3 rows of 4, so the box footprint changes pretty drastically from a portrait orientation to a landscape one. Since all the rest of the boxes come after Ice Age, I had Claude make the new rig based on a brick of 12 of the larger deck boxes, and set up a new template in InDesign for the 12-deck box skins.</p>
+           <img src="Assets/Blog/DeckBoxes_Prep.jpg" alt="Packs Screen UI" style="width: 100%; margin: 1.5rem 0;">
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--yellow" id="dev-log-030">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 030</span><span>10.31.26</span></div>
