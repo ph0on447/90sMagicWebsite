@@ -47,11 +47,12 @@ if (blogList) {
       const cards = entries.map((entry, index) => {
         const summary = entry.querySelector('summary');
         const metadata = summary?.querySelectorAll('.blog-entry__meta span');
-        const title = summary?.querySelector('.blog-entry__row h2')?.textContent.trim();
+        const titleElement = summary?.querySelector('.blog-entry__row h2');
+        const title = titleElement?.textContent.trim();
         const excerpt = summary?.querySelector('p')?.textContent.trim();
         const log = metadata?.[0]?.textContent.trim();
         const date = metadata?.[1]?.textContent.trim();
-        if (!title || !excerpt || !log || !date) {
+        if (!titleElement || !title || !excerpt || !log || !date) {
           throw new Error(`A blog entry is missing its title, excerpt, or metadata.`);
         }
 
@@ -69,7 +70,16 @@ if (blogList) {
         }
 
         const heading = document.createElement('h3');
-        heading.textContent = title;
+        for (const child of titleElement.childNodes) {
+          if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains('blog-entry__strikethrough')) {
+            const strikethrough = document.createElement('span');
+            strikethrough.className = 'blog-entry__strikethrough';
+            strikethrough.textContent = child.textContent;
+            heading.append(strikethrough);
+          } else {
+            heading.append(child.textContent ?? '');
+          }
+        }
 
         const description = document.createElement('p');
         description.textContent = excerpt;
