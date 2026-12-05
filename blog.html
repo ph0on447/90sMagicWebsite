@@ -47,6 +47,25 @@
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--pink" id="dev-log-034">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 034</span><span>11.13.26</span></div>
+          <div class="blog-entry__row">
+            <h2>THE WEBSITE GETS A DECKBUILDER</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>A while back when I had finished the deckbuilder and collection UI screens, I had a quick chat with Claude about how difficult it would be to remake the deckbuilder in HTML and CSS. I figured since USS is nearly identical to CSS it should be pretty straightforward, and he confirmed my suspicions. Time to take a vacation from box hell.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/6RBtqpZc3iMAAAAC/break-pizza.gif" alt="I'm on break" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>For this to be of any real use to anybody, it needs to be able to export decks in multiple formats for other sites and games, so I looked into what formats I should include. I ended up picking five formats: a custom JSON for the game, a standard text file for Moxfield, MTGGoldfish, EDHREC, etc., MGTA text format for Magic: The Gathering Arena, MTGO text/.dek for Magic Online, and CSV for spreadsheets. I passed this list to Claude and told him a bunch of constraints and details about how it should work on the website, and he took off running. A few minutes later and I was testing the first version in a VS Code preview panel.</p>
+          <p>It wasn't perfect, but it was a great starting point. I had to go through some issues with the filters not working together, multiple printings of a card not sorting chronologically in the grid view, and cards not doing the right thing when hovered over. I had to add the set symbols, mana symbols, and tap symbol through the Scryfall API over again, and made some typographic changes for a better user experience.</p>
+          <p>I also took the opportunity to make some improvements to the way the deckbuilder works, like adding the ability to drag and drop cards into the deck list/sideboard, and adding card previews to hovered cards in the same place. I also included a basic mana curve bar graph that updates as you add or remove cards to the deck, showing the distribution of mana costs of your cards.</p>
+          <p>I spent a bunch of time fine-tuning typography, spacing, color, and sizing in the CSS until I was happy with the page and pushed it live. The colors I used matched the website colors, which are slightly different from the in-game UI colors, so I spent some time fixing them in Unity so everything is consistent now. The last thing I had Claude take care of was creating a script for the importer in Unity. I tested it out with an exported deck from the website and loaded it in the game without any issues.</p>
+          <p>Check it out here: <a href="https://wrongwaygames.com/deckbuilder" style="text-decoration: underline;">'90s Magic Deckbuilder</a></p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--yellow" id="dev-log-033">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 033</span><span>11.09.26</span></div>
