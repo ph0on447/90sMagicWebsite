@@ -201,7 +201,7 @@ h2 span { color: var(--red); }
 }
 /* About page hero */
 .hero--story { display: flex; align-items: flex-end; }
-.hero--story .hero__image { background: linear-gradient(0deg, color-mix(in srgb, var(--ink-deep) 92%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 55%, transparent) 45%, color-mix(in srgb, var(--ink-deep) 20%, transparent) 100%), linear-gradient(90deg, color-mix(in srgb, var(--ink-deep) 60%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 0%, transparent) 70%), url("Assets/Screenshots/about-hero.webp") 50% center / cover; }
+.hero--story .hero__image { background: linear-gradient(0deg, color-mix(in srgb, var(--ink-deep) 92%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 55%, transparent) 45%, color-mix(in srgb, var(--ink-deep) 20%, transparent) 100%), linear-gradient(90deg, color-mix(in srgb, var(--ink-deep) 60%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 0%, transparent) 70%), url("Assets/Header-About-1725x875.jpg") 50% center / cover; }
 .hero--story .hero__content { width: min(1180px, calc(100% - 48px)); padding: 0 0 calc(84px + 56px); align-items: flex-start; text-align: left; }
 .hero--story .story-page__header { padding-top: 0; }
 .hero--story .section__label { color: var(--yellow); }
