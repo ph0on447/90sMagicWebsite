@@ -220,7 +220,7 @@ h2 span { color: var(--red); }
 .media-band .text-link { color: var(--yellow); }
 .video-card { border: 0; }
 .video-card h3 a { transition: color .2s, transform .2s; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 2px solid currentColor; }
-.video-card h3 a span { flex: none; font: 700 .75em var(--mono); line-height: 1; padding-bottom: .1em; }
+.video-card h3 a span:not(.arrow) { flex: none; font: 700 .75em var(--mono); line-height: 1; padding-bottom: .1em; }
 .video-card h3 a:is(:hover, :focus-visible) { color: var(--blue); transform: translate(3px, -3px); }
 .video-card--blue h3 a:is(:hover, :focus-visible) { color: var(--white); }
 .video-card--pink h3 a:is(:hover, :focus-visible) { color: var(--yellow); }
