@@ -34,7 +34,7 @@ a { color: inherit; text-decoration: none; }
 .page-width { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 
 .hero { position: relative; min-height: 100svh; overflow: hidden; color: var(--white); background: var(--ink); isolation: isolate; }
-.hero__image { position: absolute; inset: 0; z-index: -3; background: linear-gradient(90deg, color-mix(in srgb, var(--ink-deep) 90%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 43%, transparent) 52%, color-mix(in srgb, var(--ink-deep) 14%, transparent)), url("Assets/Screenshots/hero-shop-workbench.webp") 62% center / cover; filter: saturate(1.15); }
+.hero__image { position: absolute; inset: 0; z-index: -3; background: linear-gradient(90deg, color-mix(in srgb, var(--ink-deep) 90%, transparent) 0%, color-mix(in srgb, var(--ink-deep) 43%, transparent) 52%, color-mix(in srgb, var(--ink-deep) 14%, transparent)), url("Assets/Header-Home-1725x875.jpg") 62% center / cover; filter: saturate(1.15); }
 .hero__scanlines { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .22; background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(255,255,255,.16) 5px, transparent 6px); mix-blend-mode: screen; }
 .hero__content { position: absolute; inset: 0 0 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .hero__logo { display: block; width: min(70%, 700px, 65vh); height: auto; }
