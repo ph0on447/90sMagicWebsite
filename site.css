@@ -82,7 +82,7 @@ h2 span { color: var(--red); }
 .arrow--n { transform: translateY(-.1em); }
 .arrow--n::before { content: "\1F879\FE0E"; }
 .arrow--lr::before { content: "\1F878\1F87A\FE0E"; }
-.arrow--lr { letter-spacing: -.25em; }
+.arrow--lr { letter-spacing: -.25em; font-size: .9em !important; transform: translateY(-.15em) translateX(-.1em); }
 .text-link .arrow { font-size: 1.15em; }
 .button .arrow { font-size: 1.4em; }
 .button--yellow .arrow--se { font-size: 1.1em; }
