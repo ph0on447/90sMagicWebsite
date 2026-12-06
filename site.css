@@ -14,6 +14,7 @@
   --line: rgba(16, 21, 34, .18);
   --display: "Barlow Condensed", Impact, sans-serif;
   --mono: "Space Mono", "Courier New", monospace;
+  --symbols: "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;
   --pixel: "Press Start 2P", "Courier New", monospace;
 }
 
@@ -73,16 +74,18 @@ h2 { margin: 18px 0 0; font-size: clamp(58px, 9vw, 120px); line-height: .78; fon
 h2 span { color: var(--red); }
 .text-link { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 7px; color: var(--red); font: 700 1.1rem var(--pixel); border-bottom: 1px solid currentColor; text-transform: uppercase; white-space: nowrap; }
 .text-link span { font-size: 17px; }
-/* Bold SVG arrows (the ↗ glyph fell back to thin system fonts). They follow the text color and scale with font size; ne/se/e/n/lr are rotations of the same shapes. */
-.arrow { --arrow-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M5 19L19 5M7 5h12v12'/%3E%3C/svg%3E"); display: inline-block; flex: none; width: 1.25em; height: 1.25em; padding: 0; background: currentColor; vertical-align: -.3em; -webkit-mask: var(--arrow-shape) center / contain no-repeat; mask: var(--arrow-shape) center / contain no-repeat; }
-.arrow--se { transform: rotate(90deg); }
-.arrow--e, .arrow--n { --arrow-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 12h18M13 4l8 8-8 8'/%3E%3C/svg%3E"); }
-.arrow--n { transform: rotate(-90deg); }
-.arrow--lr { --arrow-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.6' stroke-linecap='square' stroke-linejoin='miter'%3E%3Cpath d='M3 12h18M8 6l-6 6 6 6M16 6l6 6-6 6'/%3E%3C/svg%3E"); }
-.text-link .arrow { font-size: inherit; vertical-align: baseline; }
-.button .arrow { width: 1.7em; height: 1.7em; vertical-align: baseline; }
-.footer__top .arrow { width: 1.2em; height: 1.2em; margin-left: .3em; vertical-align: -.22em; }
-.video-card h3 a .arrow { width: .75em; height: .75em; margin-bottom: .1em; padding: 0; }
+/* Arrows are the heavy "black arrow" glyphs (U+2B08/2B0A/2B06/2B0C, U+27A1) from Noto Sans Symbols 2 (--symbols); the pixel and mono fonts have none. The empty span's ::before supplies the character, and it takes the text color. */
+.arrow { display: inline-block; flex: none; font-family: var(--symbols); font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; }
+.arrow--ne::before { content: "\2B08\FE0E"; }
+.arrow--se::before { content: "\2B0A\FE0E"; }
+.arrow--e::before { content: "\27A1\FE0E"; }
+.arrow--n::before { content: "\2B06\FE0E"; }
+.arrow--lr::before { content: "\2B0C\FE0E"; }
+.text-link .arrow { font-size: 1.15em; }
+.button .arrow { font-size: 1.4em; }
+.button--yellow .arrow--se { font-size: 1.1em; }
+.footer__top .arrow { margin-left: .25em; font-size: 1.25em; line-height: 0; vertical-align: .08em; }
+.video-card h3 a .arrow { font-size: .7em; padding: 0; }
 .about__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10%; margin-top: 70px; }
 .about__copy { padding-top: 12px; max-width: 430px; font-size: 13px; line-height: 1.8; }
 .lede { font: 20px/1.4 var(--pixel); }
@@ -112,7 +115,7 @@ h2 span { color: var(--red); }
 .post-card__meta { display: flex; justify-content: space-between; font: 12px var(--mono); text-transform: uppercase; opacity: .74; }
 .post-card h3 { max-width: 330px; margin-top: 20px; margin-bottom: 15px; font-size: clamp(30px, 3.4vw, 47px); line-height: .86; }
 .post-card p { max-width: 340px; margin-bottom: 30px; font-size: 12px; line-height: 1.65; }
-.post-card__arrow { position: absolute; right: 22px; bottom: 17px; width: 30px; height: 30px; }
+.post-card__arrow { position: absolute; right: 22px; bottom: 17px; font-size: 28px; line-height: 1; }
 
 .media { background: var(--paper); }
 .media__intro { display: grid; grid-template-columns: 1fr .5fr; align-items: end; gap: 10%; margin-top: 44px; }
@@ -180,7 +183,7 @@ h2 span { color: var(--red); }
 .blog-entries { display: grid; gap: 18px; }
 .blog-tools { display: flex; justify-content: flex-start; margin-bottom: 22px; }
 .blog-sort { padding: 0; background: none; border: 0; color: var(--blue); font: 700 13px var(--mono); text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: color .2s, transform .2s; }
-.blog-sort .arrow { width: 1.4em; height: 1.4em; margin: 0 .1em; color: var(--white); vertical-align: -.32em; }
+.blog-sort .arrow { margin: 0 .1em; color: var(--white); font-size: 1.25em; line-height: 0; vertical-align: -.1em; }
 .blog-sort:is(:hover, :focus-visible) { color: var(--pink); transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: reduce) { .blog-sort { transition: color .2s; transform: none !important; } }
 .blog-page { padding-bottom: clamp(56px, 8vw, 96px); }
@@ -292,6 +295,7 @@ h2 span { color: var(--red); }
 .video-card__link:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
 .media-video .video-card__play { font-size: clamp(48px, 7vw, 96px); }
 .video-card__play {
+  font-family: var(--symbols);
   position: absolute;
   inset: 0;
   display: grid;
