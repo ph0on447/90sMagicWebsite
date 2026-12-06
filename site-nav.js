@@ -31,5 +31,12 @@ nav.innerHTML = `
   <a class="site-nav__status" href="https://wrongwaygames.com/blog"><span></span> Updated: <time data-updated>10.7.26</time></a>
 `;
 
+if (!isHome) {
+  const slug = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
+  nav.querySelectorAll('.site-nav__links a:not(.site-nav__icon)').forEach((link) => {
+    if (slug && link.pathname.replace(/\/+$/, '').split('/').pop() === slug) link.setAttribute('aria-current', 'page');
+  });
+}
+
 navScript.before(nav);
 navScript.remove();

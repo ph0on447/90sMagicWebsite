@@ -61,6 +61,8 @@ h1 em { color: var(--yellow); font-style: normal; }
 .footer__logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .site-nav__links { display: flex; align-items: center; gap: clamp(16px, 3.4vw, 44px); margin-left: auto; margin-right: clamp(18px, 4vw, 64px); font: 700 15px var(--mono); text-transform: uppercase; }
 .site-nav__links a { opacity: .72; }
+.site-nav__links a { position: relative; }
+.site-nav__links a::after { content: ""; position: absolute; inset: -16px -6px; }
 .site-nav__placeholder { opacity: .72; }
 .site-nav__icon { display: inline-flex; }
 .site-nav__icon svg { display: block; width: 24px; height: 24px; }
@@ -382,6 +384,7 @@ h2 span { color: var(--red); }
 /* Brand colors for the social icons */
 .site-nav__links a.site-nav__icon[href*="youtube.com"]:is(:hover, :focus-visible) { color: var(--youtube); }
 .site-nav__links a.site-nav__icon[href*="discord.gg"]:is(:hover, :focus-visible) { color: var(--discord); }
+.site-nav__links a[aria-current="page"], .site-nav__links a[aria-current="page"]:is(:hover, :focus-visible) { color: var(--green); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .text-link, .footer__top, .site-nav__links a, .site-nav__status, .site-nav__brand, .footer__logo, .forum-row strong { transition: color .2s; transform: none !important; } }
 
 /* About page: "About the game" dark section */
