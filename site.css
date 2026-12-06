@@ -75,12 +75,14 @@ h2 span { color: var(--red); }
 .text-link { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 7px; color: var(--red); font: 700 1.1rem var(--pixel); border-bottom: 1px solid currentColor; text-transform: uppercase; white-space: nowrap; }
 .text-link span { font-size: 17px; }
 /* Arrows are the heavy "black arrow" glyphs (U+2B08/2B0A/2B06/2B0C, U+27A1) from Noto Sans Symbols 2 (--symbols); the pixel and mono fonts have none. The empty span's ::before supplies the character, and it takes the text color. */
-.arrow { display: inline-block; flex: none; font-family: var(--symbols); font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; }
-.arrow--ne::before { content: "\2B08\FE0E"; }
-.arrow--se::before { content: "\2B0A\FE0E"; }
-.arrow--e::before { content: "\27A1\FE0E"; }
-.arrow--n::before { content: "\2B06\FE0E"; }
-.arrow--lr::before { content: "\2B0C\FE0E"; }
+.arrow { display: inline-block; flex: none; font-family: var(--symbols); font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; transform: translateY(.1em); }
+.arrow--ne::before { content: "\1F87D\FE0E"; }
+.arrow--se::before { content: "\1F87E\FE0E"; }
+.arrow--e::before { content: "\1F87A\FE0E"; }
+.arrow--n { transform: translateY(-.1em); }
+.arrow--n::before { content: "\1F879\FE0E"; }
+.arrow--lr::before { content: "\1F878\1F87A\FE0E"; }
+.arrow--lr { letter-spacing: -.25em; }
 .text-link .arrow { font-size: 1.15em; }
 .button .arrow { font-size: 1.4em; }
 .button--yellow .arrow--se { font-size: 1.1em; }
