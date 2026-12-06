@@ -763,7 +763,10 @@ select.db-input {
   border-radius: 2px;
   cursor: pointer;
   text-transform: uppercase;
+  transition: transform .2s, box-shadow .2s, background .12s, border-color .12s, color .12s;
 }
+
+.db-btn:hover { transform: translate(4px, -4px); box-shadow: 5px 5px 0 var(--black); }
 
 .db-btn--ghost {
   background: transparent;
