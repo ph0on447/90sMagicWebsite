@@ -105,6 +105,32 @@ if (blogList) {
 }
 
 // Blog page: give every post an anchor and open the one named in the URL hash (homepage cards link here).
+// Blog page: only one post open at a time. Closing an earlier post shifts the page, so keep the opened post where it was on screen.
+document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
+  entry.addEventListener('toggle', () => {
+    if (!entry.open) return;
+    const before = entry.getBoundingClientRect().top;
+    document.querySelectorAll('.blog-entries > .blog-entry[open]').forEach((other) => {
+      if (other !== entry) other.open = false;
+    });
+    const shift = entry.getBoundingClientRect().top - before;
+    if (shift) window.scrollBy(0, shift);
+  });
+});
+
+const blogSortButton = document.querySelector('[data-blog-sort]');
+if (blogSortButton) {
+  let blogNewestFirst = true;
+  blogSortButton.addEventListener('click', () => {
+    const list = document.querySelector('.blog-entries');
+    [...list.children].reverse().forEach((entry) => list.append(entry));
+    blogNewestFirst = !blogNewestFirst;
+    const [first, second] = blogNewestFirst ? ['Descending', 'Ascending'] : ['Ascending', 'Descending'];
+    blogSortButton.innerHTML = `${first} <span aria-hidden="true">↔</span> ${second}`;
+    blogSortButton.setAttribute('aria-label', `Reverse post order (currently ${blogNewestFirst ? 'newest' : 'oldest'} first)`);
+  });
+}
+
 const blogEntryList = document.querySelectorAll('.blog-entries > .blog-entry');
 if (blogEntryList.length) {
   blogEntryList.forEach((entry) => {

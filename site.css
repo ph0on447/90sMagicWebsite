@@ -161,6 +161,11 @@ h2 span { color: var(--red); }
   .blog-page__header h1 { font-size: min(clamp(58px, 9vw, 120px), calc(min(1180px, 100vw - 100px) / 11)); }
 }
 .blog-entries { display: grid; gap: 18px; }
+.blog-tools { display: flex; justify-content: flex-start; margin-bottom: 22px; }
+.blog-sort { padding: 0; background: none; border: 0; color: var(--blue); font: 700 13px var(--mono); text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: color .2s, transform .2s; }
+.blog-sort span { position: relative; top: -.14em; color: var(--white); font-size: 1.5em; line-height: 0; }
+.blog-sort:is(:hover, :focus-visible) { color: var(--pink); transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .blog-sort { transition: color .2s; transform: none !important; } }
 .blog-page { padding-bottom: clamp(56px, 8vw, 96px); }
 .story-blocks {
   display: grid;
