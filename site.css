@@ -61,8 +61,8 @@ h1 em { color: var(--yellow); font-style: normal; }
 .footer__logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .site-nav__links { display: flex; align-items: center; gap: clamp(16px, 3.4vw, 44px); margin-left: auto; margin-right: clamp(18px, 4vw, 64px); font: 700 15px var(--mono); text-transform: uppercase; }
 .site-nav__links a { opacity: .72; }
-.site-nav__links a { position: relative; }
-.site-nav__links a::after { content: ""; position: absolute; inset: -16px -6px; }
+.site-nav__links { align-self: stretch; align-items: stretch; }
+.site-nav__links a { display: flex; align-items: center; padding: 0 6px; margin: 0 -6px; }
 .site-nav__placeholder { opacity: .72; }
 .site-nav__icon { display: inline-flex; }
 .site-nav__icon svg { display: block; width: 24px; height: 24px; }
