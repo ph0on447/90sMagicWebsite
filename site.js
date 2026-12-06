@@ -1,5 +1,5 @@
 // Site-wide "Updated" date. Change it here; every [data-updated] element picks it up.
-const SITE_UPDATED = '12.05.26';
+const SITE_UPDATED = '12.06.26';
 document.querySelectorAll('[data-updated]').forEach((el) => { el.textContent = SITE_UPDATED; });
 
 const navigation = document.querySelector('.site-nav');
@@ -85,9 +85,8 @@ if (blogList) {
         description.textContent = excerpt;
 
         const arrow = document.createElement('span');
-        arrow.className = 'post-card__arrow';
+        arrow.className = 'post-card__arrow arrow arrow--ne';
         arrow.setAttribute('aria-hidden', 'true');
-        arrow.textContent = '↗';
 
         card.append(meta, heading, description, arrow);
         return card;
@@ -126,7 +125,7 @@ if (blogSortButton) {
     [...list.children].reverse().forEach((entry) => list.append(entry));
     blogNewestFirst = !blogNewestFirst;
     const [first, second] = blogNewestFirst ? ['Descending', 'Ascending'] : ['Ascending', 'Descending'];
-    blogSortButton.innerHTML = `${first} <span aria-hidden="true">↔</span> ${second}`;
+    blogSortButton.innerHTML = `${first} <span class="arrow arrow--lr" aria-hidden="true"></span> ${second}`;
     blogSortButton.setAttribute('aria-label', `Reverse post order (currently ${blogNewestFirst ? 'newest' : 'oldest'} first)`);
   });
 }
