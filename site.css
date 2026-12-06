@@ -104,6 +104,8 @@ h2 span { color: var(--red); }
 .section--ink .section__label { color: var(--yellow); }
 .text-link--light { color: var(--yellow); }
 .blog h2 span { color: var(--blue); }
+.section__cta { margin-top: 28px; }
+.section__cta + .post-grid, .section__cta + .media-video { margin-top: 44px; }
 .post-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; margin-top: 64px; }
 .post-card { position: relative; display: block; min-height: 310px; padding: 24px; color: var(--ink); background: var(--yellow); transition: transform .2s; }
 .post-card:hover { transform: translate(3px, -3px); }
