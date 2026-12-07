@@ -90,7 +90,7 @@ h2 span { color: var(--red); }
 .button--yellow .arrow--se { font-size: 1.1em; }
 .footer__top .arrow { margin-left: .25em; font-size: 1.25em; line-height: 0; vertical-align: .08em; }
 .video-card h3 a .arrow { font-size: .7em; padding: 0; }
-.about__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10%; margin-top: 70px; }
+.about__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 10%; margin-top: 44px; }
 .about__copy { padding-top: 12px; max-width: 430px; font-size: 13px; line-height: 1.8; }
 .lede { font: 20px/1.4 var(--pixel); }
 .about__copy .lede { font-size: 26px; }
@@ -104,6 +104,7 @@ h2 span { color: var(--red); }
 .section--ink .section__label { color: var(--yellow); }
 .text-link--light { color: var(--yellow); }
 .blog h2 span { color: var(--blue); }
+.blog .section__head + h2 { margin-top: 62px; }
 .section__cta { margin-top: calc(clamp(58px, 9vw, 120px) * .3 + 22px); }
 .section__cta + .post-grid, .section__cta + .media-video { margin-top: 44px; }
 .post-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; margin-top: 64px; }
@@ -438,7 +439,7 @@ h2 span { color: var(--red); }
   .site-nav__links { gap: 12px; margin: 0 0 0 auto; font-size: 13px; }
   .site-nav__brand, .site-nav__status { display: none; }
   .about__grid, .media__intro, .forum__grid { grid-template-columns: 1fr; gap: 30px; }
-  .about__grid { margin-top: 48px; }
+  .about__grid { margin-top: 44px; }
   .about__copy { padding-top: 0; }
   .ticker { flex-wrap: wrap; margin-top: 60px; }
   .ticker span { width: calc(50% - 10px); }
