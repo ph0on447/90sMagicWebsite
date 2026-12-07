@@ -151,7 +151,7 @@ if (blogEntryList.length) {
 
 const forumList = document.querySelector('[data-forum-feed]');
 if (forumList) {
-  const forumIcons = ['✦', '◎', '▣'];
+  const forumIcons = ['\u{1F5EB}\uFE0E']; // three speech bubbles, Noto Sans Symbols 2
 
   function showForumLoadError() {
     const status = document.createElement('p');

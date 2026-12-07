@@ -145,7 +145,7 @@ h2 span { color: var(--red); }
 .forum-list { display: flex; flex-direction: column; border-top: 1px solid var(--white); }
 .forum-list__status { margin: 0; padding: 20px 0; color: var(--white); font: 13px/1.7 var(--mono); }
 .forum-row { flex: 1 1 auto; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 18px; padding: 28px 0; border-bottom: 1px solid var(--white); }
-.forum-row__icon { font-size: 30px; }
+.forum-row__icon { font-family: var(--symbols); font-size: 30px; }
 .forum-row strong, .forum-row small { display: block; }
 .forum-row strong { font: 700 24px/1.05 var(--display); letter-spacing: .02em; text-transform: uppercase; }
 .forum-row small, .forum-row time { font: 12px var(--mono); text-transform: uppercase; }
