@@ -215,7 +215,8 @@ h2 span { color: var(--red); }
 .hero--story h1 span { color: var(--white); }
 .hero--story h1 span:last-child { color: var(--yellow); }
 .hero--story .lede { color: var(--white); }
-.story-page { padding-top: clamp(64px, 9vw, 120px); }
+.story-page { padding-top: 96px; padding-bottom: 96px; }
+.story-page .story-blocks { margin-top: 0; }
 
 /* Media page bands */
 .media-page { padding-bottom: clamp(56px, 8vw, 96px); }
@@ -451,6 +452,7 @@ h2 span { color: var(--red); }
   .forum-row { grid-template-columns: 28px 1fr; }
   .forum-row time { grid-column: 2; }
   .blog-page, .story-page, .media-page { padding-top: 60px; }
+  .story-page { padding-bottom: 60px; }
   .blog-page__header h1, .story-page__header h1, .media-page__header h1 { display: block; white-space: normal; }
   .blog-page__header h1 span, .story-page__header h1 span, .media-page__header h1 span { display: block; white-space: normal; }
   .story-blocks, .media-gallery, .video-grid { grid-template-columns: 1fr; }
