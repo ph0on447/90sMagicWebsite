@@ -1,5 +1,5 @@
 // Site-wide "Updated" date. Change it here; every [data-updated] element picks it up.
-const SITE_UPDATED = '12.06.26';
+const SITE_UPDATED = '12.07.26';
 document.querySelectorAll('[data-updated]').forEach((el) => { el.textContent = SITE_UPDATED; });
 
 const navigation = document.querySelector('.site-nav');
@@ -285,4 +285,42 @@ if (lightbox && lightbox.showModal) {
   });
   lightbox.addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('close', () => lightbox.classList.remove('lightbox--natural-size'));
+}
+
+// Lottie animations: load the player only when one is near the viewport, then play only while visible.
+const lottieHosts = document.querySelectorAll('[data-lottie]');
+if (lottieHosts.length) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lottieLoader;
+  const loadLottie = () => lottieLoader ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js';
+    script.onload = () => resolve(window.lottie);
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  const lottieObserver = new IntersectionObserver((entries) => {
+    entries.forEach(async (entry) => {
+      const host = entry.target;
+      if (entry.isIntersecting && !host._lottie) {
+        try {
+          const lottie = await loadLottie();
+          host._lottie = lottie.loadAnimation({
+            container: host,
+            renderer: 'svg',
+            loop: true,
+            autoplay: false,
+            path: host.dataset.lottie
+          });
+          host._lottie.addEventListener('DOMLoaded', () => { host._lottieReady = true; if (host._lottieVisible && !reduceMotion.matches) host._lottie.play(); });
+        } catch (error) { return; }
+      }
+      host._lottieVisible = entry.isIntersecting;
+      if (host._lottie && host._lottieReady) {
+        if (entry.isIntersecting && !reduceMotion.matches) host._lottie.play();
+        else host._lottie.pause();
+      }
+    });
+  }, { rootMargin: '200px 0px' });
+  lottieHosts.forEach((host) => lottieObserver.observe(host));
 }
