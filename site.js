@@ -1,5 +1,5 @@
 // Site-wide "Updated" date. Change it here; every [data-updated] element picks it up.
-const SITE_UPDATED = '12.07.26';
+const SITE_UPDATED = '12.08.26';
 document.querySelectorAll('[data-updated]').forEach((el) => { el.textContent = SITE_UPDATED; });
 
 const navigation = document.querySelector('.site-nav');
@@ -334,7 +334,6 @@ if (nowPlaying) {
     title: nowPlaying.querySelector('.now-playing__title'),
     artist: nowPlaying.querySelector('.now-playing__artist'),
     state: nowPlaying.querySelector('.now-playing__state'),
-    label: nowPlaying.querySelector('.now-playing__label'),
     play: nowPlaying.querySelector('.now-playing__play'),
     embed: nowPlaying.querySelector('.now-playing__embed')
   };
@@ -343,8 +342,8 @@ if (nowPlaying) {
     if (!data || !data.track) { nowPlaying.hidden = true; return; }
     const t = data.track, live = data.status === 'playing';
     nowPlaying.hidden = false;
-    els.label.textContent = live ? "Ian's listening to:" : "Ian last listened to:";
-    els.state.textContent = live ? 'Playing now' : '';
+    nowPlaying.classList.toggle('now-playing--live', live);
+    els.state.textContent = live ? "Ian's listening to (live):" : 'Ian last listened to:';
     els.title.textContent = t.name;
     els.title.href = t.url;
     els.artist.textContent = t.artists;
