@@ -64,7 +64,22 @@
               <a class="text-link text-link--light" href="https://wrongwaygames.com/blog">All dev posts <span class="arrow arrow--ne" aria-hidden="true"></span></a>
             </div>
           </div>
-          <div class="intro-split__lottie" data-lottie="Assets/Lottie/Character-Blog.json" aria-hidden="true"></div>
+          <div class="intro-split__aside">
+            <div class="intro-split__lottie" data-lottie="Assets/Lottie/Character-Blog.json" aria-hidden="true"></div>
+            <section class="now-playing" id="now-playing" aria-label="Ian's Spotify" hidden>
+              <div class="now-playing__label">Ian's listening to:</div>
+              <div class="now-playing__body">
+                <img class="now-playing__art" alt="" width="64" height="64">
+                <div class="now-playing__meta">
+                  <a class="now-playing__title" target="_blank" rel="noopener"></a>
+                  <div class="now-playing__artist"></div>
+                  <div class="now-playing__state"></div>
+                </div>
+                <button class="now-playing__play" type="button" aria-label="Play this track"><span aria-hidden="true">&#9654;</span></button>
+              </div>
+              <div class="now-playing__embed" hidden></div>
+            </section>
+          </div>
         </div>
         <div class="post-grid" id="blog-list" data-blog-source="blog.html" aria-live="polite" aria-busy="true">
           <p class="post-grid__status">Loading latest dev posts…</p>

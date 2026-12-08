@@ -324,3 +324,75 @@ if (lottieHosts.length) {
   }, { rootMargin: '200px 0px' });
   lottieHosts.forEach((host) => lottieObserver.observe(host));
 }
+
+// Spotify "Ian's listening to" card: polls a Supabase Edge Function only while the card is on screen and the tab is visible.
+const nowPlaying = document.getElementById('now-playing');
+if (nowPlaying) {
+  const endpoint = 'https://umsyxuvztomcqremqkte.supabase.co/functions/v1/spotify-now-playing';
+  const els = {
+    art: nowPlaying.querySelector('.now-playing__art'),
+    title: nowPlaying.querySelector('.now-playing__title'),
+    artist: nowPlaying.querySelector('.now-playing__artist'),
+    state: nowPlaying.querySelector('.now-playing__state'),
+    label: nowPlaying.querySelector('.now-playing__label'),
+    play: nowPlaying.querySelector('.now-playing__play'),
+    embed: nowPlaying.querySelector('.now-playing__embed')
+  };
+  let visible = false, timer, currentId = null, failures = 0;
+  const render = (data) => {
+    if (!data || !data.track) { nowPlaying.hidden = true; return; }
+    const t = data.track, live = data.status === 'playing';
+    nowPlaying.hidden = false;
+    els.label.textContent = live ? "Ian's listening to:" : "Ian last listened to:";
+    els.state.textContent = live ? 'Playing now' : '';
+    els.title.textContent = t.name;
+    els.title.href = t.url;
+    els.artist.textContent = t.artists;
+    if (t.image && els.art.src !== t.image) els.art.src = t.image;
+    if (t.id !== currentId) {
+      currentId = t.id;
+      els.embed.hidden = true;
+      els.embed.textContent = '';
+      els.play.setAttribute('aria-pressed', 'false');
+    }
+    els.play.dataset.trackId = t.id;
+  };
+  const poll = async () => {
+    clearTimeout(timer);
+    if (!visible || document.hidden) return;
+    let delay = 15000;
+    try {
+      const res = await fetch(endpoint, { cache: 'no-store' });
+      const data = await res.json();
+      render(data);
+      failures = 0;
+      delay = data.status === 'playing' ? 10000 : 45000;
+    } catch (error) {
+      failures += 1;
+      delay = Math.min(120000, 15000 * 2 ** failures);
+    }
+    timer = setTimeout(poll, delay);
+  };
+  els.play.addEventListener('click', () => {
+    if (!els.play.dataset.trackId) return;
+    if (!els.embed.hidden) {
+      els.embed.hidden = true;
+      els.embed.textContent = '';
+      els.play.setAttribute('aria-pressed', 'false');
+      return;
+    }
+    const frame = document.createElement('iframe');
+    frame.src = 'https://open.spotify.com/embed/track/' + encodeURIComponent(els.play.dataset.trackId);
+    frame.allow = 'autoplay; encrypted-media; clipboard-write';
+    frame.loading = 'lazy';
+    frame.title = 'Spotify player';
+    els.embed.append(frame);
+    els.embed.hidden = false;
+    els.play.setAttribute('aria-pressed', 'true');
+  });
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    if (visible) poll(); else clearTimeout(timer);
+  }, { rootMargin: '200px 0px' }).observe(nowPlaying.closest('.intro-split'));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); else clearTimeout(timer); });
+}
