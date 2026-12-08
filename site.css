@@ -74,7 +74,7 @@ h1 em { color: var(--yellow); font-style: normal; }
 .section__head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
 h2 { margin: 18px 0 0; font-size: clamp(58px, 9vw, 120px); line-height: .78; font-weight: 800; }
 h2 span { color: var(--red); }
-.text-link { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 7px; color: var(--red); font: 700 1.1rem var(--pixel); border-bottom: 1px solid currentColor; text-transform: uppercase; white-space: nowrap; }
+.text-link { display: inline-flex; align-items: center; gap: 16px; padding-bottom: 7px; color: var(--red); font: 700 1.1rem var(--pixel); border-bottom: 4px solid currentColor; text-transform: uppercase; white-space: nowrap; }
 .text-link span { font-size: 17px; }
 /* Arrows are the heavy "black arrow" glyphs (U+2B08/2B0A/2B06/2B0C, U+27A1) from Noto Sans Symbols 2 (--symbols); the pixel and mono fonts have none. The empty span's ::before supplies the character, and it takes the text color. */
 .arrow { display: inline-block; flex: none; font-family: var(--symbols); font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; text-transform: none; transform: translateY(.1em); }
@@ -400,7 +400,7 @@ h2 span { color: var(--red); }
 .footer__text { grid-area: love; }
 .footer p { margin: 0; opacity: .7; line-height: 1.7; }
 .footer__disclaimer { grid-area: disclaimer; }
-.footer__top { grid-area: top; justify-self: end; display: inline-block; padding-bottom: 7px; border-bottom: 1px solid currentColor; font: 700 13px var(--pixel); text-transform: uppercase; white-space: nowrap; }
+.footer__top { grid-area: top; justify-self: end; display: inline-block; padding-bottom: 7px; border-bottom: 4px solid currentColor; font: 700 13px var(--pixel); text-transform: uppercase; white-space: nowrap; }
 
 /* Clickable text: blue + slight lift on hover/focus, matching the buttons */
 .text-link, .footer__top, .site-nav__links a, .site-nav__status, .site-nav__brand, .footer__logo, .forum-row strong { transition: color .2s, transform .2s, opacity .2s; }
