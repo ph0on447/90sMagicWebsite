@@ -129,6 +129,7 @@ h2 span { color: var(--red); }
 
 .media { background: var(--paper); }
 .media__intro { display: grid; grid-template-columns: 1fr .5fr; align-items: end; gap: 10%; margin-top: 44px; }
+.intro-split .media__intro { grid-template-columns: 1fr; }
 .media__intro p { max-width: 330px; margin-bottom: 5px; font-size: 13px; line-height: 1.8; }
 .media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 70px; }
 .media-tile { display: block; margin: 0; background: var(--ink); cursor: zoom-in; line-height: 0; }
