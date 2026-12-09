@@ -513,15 +513,38 @@ if (radiclePack) {
 
   // Let go of the pack and it eases back to the front-facing pose, like on the Radicle! page.
   let dragging = false;
-  viewer.addEventListener('pointerdown', () => { dragging = true; });
-  // model-viewer only shows its "drag me" hint until the first touch; toggling the attribute re-arms it, so the pack
-  // starts moving again (and the hand icon returns) a moment after it settles back to the front.
-  const rearmPrompt = () => {
-    viewer.interactionPromptThreshold = 1500;
-    viewer.removeAttribute('interaction-prompt');
-    setTimeout(() => viewer.setAttribute('interaction-prompt', 'auto'), 50);
-  };
-  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = homeOrbit; rearmPrompt(); } };
+  viewer.addEventListener('pointerdown', () => { hint.stop(); dragging = true; });
+  // "Drag me" hint. model-viewer shows its own hint once, before the first touch, and never again, so after the pack
+  // settles back to the front we run the same thing ourselves: wiggle it side to side and show model-viewer's hand
+  // icon, until the next touch.
+  var hint = (function () {
+    var timer, raf, running = false;
+    function slot() { return viewer.shadowRoot && viewer.shadowRoot.querySelector('.slot.interaction-prompt'); }
+    function icon(on) {
+      var s = slot(); if (!s) return;
+      s.classList.toggle('visible', on);
+      var p = s.querySelector('#prompt'); if (p) p.style.opacity = on ? '1' : '0';
+    }
+    function stop() {
+      clearTimeout(timer); cancelAnimationFrame(raf);
+      if (running) { running = false; icon(false); }
+    }
+    function start(home) {
+      var parts = home.split(' '), t0 = performance.now();
+      running = true; icon(true);
+      (function step(now) {
+        var theta = 14 * Math.sin((now - t0) / 1000 * 2 * Math.PI / 2.4);
+        viewer.cameraOrbit = theta + 'deg ' + parts[1] + ' ' + parts[2];
+        raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    return {
+      stop: stop,
+      schedule: function (home) { stop(); timer = setTimeout(function () { start(home); }, 1500); }
+    };
+  })();
+
+  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = homeOrbit; hint.schedule(homeOrbit); } };
   window.addEventListener('pointerup', snapBack);
   window.addEventListener('pointercancel', snapBack);
 
