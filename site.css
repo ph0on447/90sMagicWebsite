@@ -176,7 +176,7 @@ h2 span { color: var(--red); }
 .radicle .section__label { color: var(--yellow); }
 .radicle .section__head .text-link { color: var(--yellow); }
 .radicle__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; margin-top: 58px; }
-.radicle__grid h2 span { color: var(--yellow); }
+.radicle__grid h2 span { color: var(--blue); }
 .radicle__grid .lede { max-width: none; margin-top: 28px; color: var(--white); font-size: 20px; }
 .radicle .text-link:hover { color: var(--white); }
 
