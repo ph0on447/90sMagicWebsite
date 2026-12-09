@@ -359,7 +359,14 @@
   function snapBack() {
     if (!dragging) return;
     dragging = false;
-    if (!opened) viewer.cameraOrbit = HOME_ORBIT;
+    if (!opened) { viewer.cameraOrbit = HOME_ORBIT; rearmPrompt(); }
+  }
+  // model-viewer only shows its "drag me" hint until the first touch; toggling the attribute re-arms it, so the pack
+  // starts moving again (and the hand icon returns) a moment after it settles back to the front.
+  function rearmPrompt() {
+    viewer.interactionPromptThreshold = 1500;
+    viewer.removeAttribute('interaction-prompt');
+    setTimeout(function () { if (!opened) viewer.setAttribute('interaction-prompt', 'auto'); }, 50);
   }
 
   // Spin the pack around to its back while the open clip plays.

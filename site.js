@@ -514,7 +514,14 @@ if (radiclePack) {
   // Let go of the pack and it eases back to the front-facing pose, like on the Radicle! page.
   let dragging = false;
   viewer.addEventListener('pointerdown', () => { dragging = true; });
-  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = homeOrbit; } };
+  // model-viewer only shows its "drag me" hint until the first touch; toggling the attribute re-arms it, so the pack
+  // starts moving again (and the hand icon returns) a moment after it settles back to the front.
+  const rearmPrompt = () => {
+    viewer.interactionPromptThreshold = 1500;
+    viewer.removeAttribute('interaction-prompt');
+    setTimeout(() => viewer.setAttribute('interaction-prompt', 'auto'), 50);
+  };
+  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = homeOrbit; rearmPrompt(); } };
   window.addEventListener('pointerup', snapBack);
   window.addEventListener('pointercancel', snapBack);
 
