@@ -127,6 +127,19 @@
             <h2>RADICLE!<br><span>DAILY GAME</span></h2>
             <p class="lede">Login with Discord, open a daily '90s era Magic: the Gathering booster pack and see what the RNG Gods have in store for you!</p>
           </div>
+          <div class="radicle__pack" id="radicle-pack">
+            <div class="radicle__info">
+              <p class="radicle__set"><span>Today's Set:</span><strong id="home-set-today">&hellip;</strong></p>
+              <p class="radicle__reset">New pack in <time id="home-reset">--:--:--</time></p>
+              <p class="radicle__set"><span>Tomorrow:</span><strong id="home-set-tomorrow">&hellip;</strong></p>
+              <a class="button button--yellow radicle__play" href="https://wrongwaygames.com/radicle">Play<br>now <span class="arrow arrow--e" aria-hidden="true"></span></a>
+            </div>
+            <model-viewer id="home-pack" alt="Today's '90s Magic booster pack. Drag to rotate it."
+              camera-controls disable-zoom disable-pan disable-tap interpolation-decay="100" shadow-intensity="0.8" exposure="1.1"
+              field-of-view="30deg" min-field-of-view="30deg" max-field-of-view="30deg" camera-target="0m 0m 0m"
+              animation-name="Animation" camera-orbit="0deg 80deg 316m" min-camera-orbit="-180deg 55deg 316m"
+              max-camera-orbit="180deg 110deg 316m" loading="eager"></model-viewer>
+          </div>
         </div>
       </div>
     </section>

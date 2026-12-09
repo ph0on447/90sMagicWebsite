@@ -426,3 +426,93 @@ if (nowPlaying) {
   }, { rootMargin: '200px 0px' }).observe(nowPlaying.closest('.intro-split'));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); else clearTimeout(timer); });
 }
+
+// Homepage Radicle! section: today's set info and the draggable daily pack (the same model and skins as radicle.html).
+const radiclePack = document.getElementById('radicle-pack');
+if (radiclePack) {
+  const viewer = document.getElementById('home-pack');
+  const $ = (id) => document.getElementById(id);
+  const HOME_ORBIT = '0deg 80deg 316m';
+  const SUPABASE = 'https://umsyxuvztomcqremqkte.supabase.co/functions/v1/daily';
+  const KEY = 'sb_publishable_TG0bGVkXJtHTmn2-OJsgfQ_x7ot9-i2';
+  let started = false, shownDay = null;
+
+  const daysBetween = (a, b) => {
+    const x = a.split('-').map(Number), y = b.split('-').map(Number);
+    return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 86400000);
+  };
+
+  const paintPack = async (info) => {
+    const cfg = await fetch('Assets/Packs/packs.json').then((res) => res.json());
+    const set = cfg.sets[info.today.code];
+    if (!set) return;
+    const n = set.variants.length;
+    const cycle = Math.floor(daysBetween(info.cycleStart, info.day) / 25);
+    const variant = set.variants[((cycle % n) + n) % n];
+    viewer.style.opacity = '0';
+    await new Promise((resolve) => {
+      viewer.addEventListener('load', resolve, { once: true });
+      viewer.src = 'Assets/Packs/pack-' + set.size + '.glb';
+    });
+    const materials = viewer.model.materials;
+    const byName = (name) => materials.find((m) => m.name === name);
+    const paint = (material, c) => {
+      if (!material || !c) return;
+      material.pbrMetallicRoughness.setBaseColorFactor([c.color[0], c.color[1], c.color[2], 1]);
+      material.pbrMetallicRoughness.setMetallicFactor(c.metallic);
+      material.pbrMetallicRoughness.setRoughnessFactor(c.rough);
+    };
+    paint(byName('Pack_Crimp'), variant.crimp);
+    paint(byName('Pack_FinMat'), variant.fin);
+    const skin = byName('Pack_Skin_Daily');
+    if (skin) skin.pbrMetallicRoughness.baseColorTexture.setTexture(await viewer.createTexture('Assets/Packs/' + variant.skin));
+    viewer.pause();
+    viewer.style.opacity = '';
+  };
+
+  const load = async () => {
+    try {
+      const res = await fetch(SUPABASE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+        body: JSON.stringify({ action: 'info' })
+      });
+      const info = await res.json();
+      if (!info.today) return;
+      $('home-set-today').textContent = info.today.name;
+      $('home-set-tomorrow').textContent = info.tomorrow.name;
+      if (info.day !== shownDay) { shownDay = info.day; await paintPack(info); }
+    } catch (error) { viewer.style.opacity = ''; }
+  };
+
+  // Countdown to the next midnight Eastern, then refresh the set and the pack.
+  const etClock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  const tick = () => {
+    const parts = {};
+    etClock.formatToParts(new Date()).forEach((p) => { parts[p.type] = +p.value; });
+    const left = 86400 - (parts.hour * 3600 + parts.minute * 60 + parts.second);
+    const pad = (v) => (v < 10 ? '0' : '') + v;
+    $('home-reset').textContent = Math.floor(left / 3600) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
+    if (left >= 86399 && started) load();
+  };
+
+  // Let go of the pack and it eases back to the front-facing pose, like on the Radicle! page.
+  let dragging = false;
+  viewer.addEventListener('pointerdown', () => { dragging = true; });
+  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = HOME_ORBIT; } };
+  window.addEventListener('pointerup', snapBack);
+  window.addEventListener('pointercancel', snapBack);
+
+  new IntersectionObserver((entries, observer) => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    started = true;
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+    document.head.append(script);
+    tick();
+    setInterval(tick, 1000);
+    customElements.whenDefined('model-viewer').then(load);
+  }, { rootMargin: '300px 0px' }).observe(radiclePack);
+}
