@@ -520,7 +520,7 @@ if (radiclePack) {
     // Mirrors model-viewer's own prompt: every ~5s, for ~2.7s, the hand fades in, slides across the pack and back
     // while the pack makes one side-to-side wiggle, then it fades out and rests until the next cycle.
     var timer, raf, active = false;
-    var WINDOW = 2700, PAUSE = 2300, FADE = 400, SWEEP = 2500, HAND_PX = 48.8, WIGGLE_DEG = 10.9;
+    var WINDOW = 2700, PAUSE = 2300, FADE = 400, SWEEP = 2300, HAND_PX = 30, WIGGLE_DEG = 10.9;
     function parts() { return viewer.shadowRoot && { slot: viewer.shadowRoot.querySelector('.slot.interaction-prompt'), p: viewer.shadowRoot.querySelector('#prompt') }; }
     function paint(on, opacity, x) {
       var e = parts(); if (!e || !e.slot || !e.p) return;
@@ -545,8 +545,9 @@ if (radiclePack) {
           return;
         }
         var fade = Math.min(1, t / FADE, (WINDOW - t) / FADE);
-        var x = -HAND_PX * Math.sin(2 * Math.PI * t / SWEEP);
-        var theta = WIGGLE_DEG * Math.sin(2 * Math.PI * (t - 150) / SWEEP) * Math.min(1, t / 300, (WINDOW - t) / 300);
+        var ts = Math.min(t, SWEEP);
+        var x = -HAND_PX * Math.sin(2 * Math.PI * ts / SWEEP);
+        var theta = WIGGLE_DEG * Math.sin(2 * Math.PI * Math.min(t, SWEEP) / SWEEP) * Math.min(1, t / 300, (WINDOW - t) / 300);
         paint(true, Math.max(0, fade), x);
         viewer.cameraOrbit = theta + 'deg ' + o[1] + ' ' + o[2];
         raf = requestAnimationFrame(step);
