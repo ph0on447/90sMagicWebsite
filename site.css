@@ -181,7 +181,7 @@ h2 span { color: var(--red); }
 .radicle__grid .lede { max-width: none; margin-top: 28px; color: var(--white); font-size: 20px; }
 .radicle .text-link:hover { color: var(--white); }
 .radicle__info { margin-top: 36px; color: var(--white); font-family: var(--mono); }
-.radicle__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 14px; }
+.radicle__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 5px; }
 .radicle__label { font-size: 15px; }
 .radicle__row strong { color: var(--blue); font-size: 22px; line-height: 1.15; }
 .radicle__reset { color: var(--pink); font-size: 13px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
