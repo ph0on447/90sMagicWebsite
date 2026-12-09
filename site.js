@@ -515,32 +515,46 @@ if (radiclePack) {
   let dragging = false;
   viewer.addEventListener('pointerdown', () => { hint.stop(); dragging = true; });
   // "Drag me" hint. model-viewer shows its own hint once, before the first touch, and never again, so after the pack
-  // settles back to the front we run the same thing ourselves: wiggle it side to side and show model-viewer's hand
-  // icon, until the next touch.
+  // settles back to the front we replay it on the same rhythm until the next touch.
   var hint = (function () {
-    var timer, raf, running = false;
-    function slot() { return viewer.shadowRoot && viewer.shadowRoot.querySelector('.slot.interaction-prompt'); }
-    function icon(on) {
-      var s = slot(); if (!s) return;
-      s.classList.toggle('visible', on);
-      var p = s.querySelector('#prompt'); if (p) p.style.opacity = on ? '1' : '0';
+    // Mirrors model-viewer's own prompt: every ~5s, for ~2.7s, the hand fades in, slides across the pack and back
+    // while the pack makes one side-to-side wiggle, then it fades out and rests until the next cycle.
+    var timer, raf, active = false;
+    var WINDOW = 2700, PAUSE = 2300, FADE = 400, SWEEP = 2500, HAND_PX = 48.8, WIGGLE_DEG = 10.9;
+    function parts() { return viewer.shadowRoot && { slot: viewer.shadowRoot.querySelector('.slot.interaction-prompt'), p: viewer.shadowRoot.querySelector('#prompt') }; }
+    function paint(on, opacity, x) {
+      var e = parts(); if (!e || !e.slot || !e.p) return;
+      e.slot.classList.toggle('visible', on);
+      e.p.style.opacity = String(opacity);
+      e.p.style.transform = 'translateX(' + x + 'px)';
     }
     function stop() {
       clearTimeout(timer); cancelAnimationFrame(raf);
-      if (running) { running = false; icon(false); }
+      if (active) { active = false; paint(false, 0, 0); }
     }
-    function start(home) {
-      var parts = home.split(' '), t0 = performance.now();
-      running = true; icon(true);
+    function cycle(home) {
+      var o = home.split(' '), t0 = performance.now();
+      active = true;
       (function step(now) {
-        var theta = 14 * Math.sin((now - t0) / 1000 * 2 * Math.PI / 2.4);
-        viewer.cameraOrbit = theta + 'deg ' + parts[1] + ' ' + parts[2];
+        var t = now - t0;
+        if (t >= WINDOW) {
+          paint(false, 0, 0);
+          viewer.cameraOrbit = home;
+          active = false;
+          timer = setTimeout(function () { cycle(home); }, PAUSE);
+          return;
+        }
+        var fade = Math.min(1, t / FADE, (WINDOW - t) / FADE);
+        var x = -HAND_PX * Math.sin(2 * Math.PI * t / SWEEP);
+        var theta = WIGGLE_DEG * Math.sin(2 * Math.PI * (t - 150) / SWEEP) * Math.min(1, t / 300, (WINDOW - t) / 300);
+        paint(true, Math.max(0, fade), x);
+        viewer.cameraOrbit = theta + 'deg ' + o[1] + ' ' + o[2];
         raf = requestAnimationFrame(step);
       })(t0);
     }
     return {
       stop: stop,
-      schedule: function (home) { stop(); timer = setTimeout(function () { start(home); }, 1500); }
+      schedule: function (home) { stop(); timer = setTimeout(function () { cycle(home); }, 1500); }
     };
   })();
 
