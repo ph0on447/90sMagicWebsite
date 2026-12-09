@@ -1,5 +1,5 @@
 // Site-wide "Updated" date. Change it here; every [data-updated] element picks it up.
-const SITE_UPDATED = '12.08.26';
+const SITE_UPDATED = '12.09.26';
 document.querySelectorAll('[data-updated]').forEach((el) => { el.textContent = SITE_UPDATED; });
 
 const navigation = document.querySelector('.site-nav');
@@ -299,18 +299,49 @@ if (lottieHosts.length) {
     script.onerror = reject;
     document.head.append(script);
   });
+  // .lottie files are zip archives: unzip in the browser and hand lottie-web the animation with its images inlined.
+  let unzipLoader;
+  const loadUnzip = () => unzipLoader ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js';
+    script.onload = () => resolve(window.fflate);
+    script.onerror = reject;
+    document.head.append(script);
+  });
+  const readDotLottie = async (path) => {
+    const [fflate, buffer] = await Promise.all([loadUnzip(), fetch(path).then((res) => res.arrayBuffer())]);
+    const files = fflate.unzipSync(new Uint8Array(buffer));
+    const manifest = JSON.parse(fflate.strFromU8(files['manifest.json']));
+    const id = manifest.animations[0].id;
+    const data = JSON.parse(fflate.strFromU8(files['a/' + id + '.json'] || files['animations/' + id + '.json']));
+    (data.assets || []).forEach((asset) => {
+      if (!asset.p || asset.e) return;
+      const image = files['i/' + asset.p] || files['images/' + asset.p];
+      if (!image) return;
+      let binary = '';
+      image.forEach((byte) => { binary += String.fromCharCode(byte); });
+      const type = /\.png$/i.test(asset.p) ? 'png' : /\.webp$/i.test(asset.p) ? 'webp' : 'jpeg';
+      asset.u = '';
+      asset.p = 'data:image/' + type + ';base64,' + btoa(binary);
+      asset.e = 1;
+    });
+    return data;
+  };
   const lottieObserver = new IntersectionObserver((entries) => {
     entries.forEach(async (entry) => {
       const host = entry.target;
       if (entry.isIntersecting && !host._lottie) {
         try {
           const lottie = await loadLottie();
+          const source = host.dataset.lottie.endsWith('.lottie')
+            ? { animationData: await readDotLottie(host.dataset.lottie) }
+            : { path: host.dataset.lottie };
           host._lottie = lottie.loadAnimation({
             container: host,
             renderer: 'svg',
             loop: true,
             autoplay: false,
-            path: host.dataset.lottie
+            ...source
           });
           host._lottie.addEventListener('DOMLoaded', () => { host._lottieReady = true; if (host._lottieVisible && !reduceMotion.matches) host._lottie.play(); });
         } catch (error) { return; }
