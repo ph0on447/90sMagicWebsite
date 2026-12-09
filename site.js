@@ -432,7 +432,7 @@ const radiclePack = document.getElementById('radicle-pack');
 if (radiclePack) {
   const viewer = document.getElementById('home-pack');
   const $ = (id) => document.getElementById(id);
-  const HOME_ORBIT = '0deg 80deg 316m';
+  let homeOrbit = '0deg 80deg 316m';
   const SUPABASE = 'https://umsyxuvztomcqremqkte.supabase.co/functions/v1/daily';
   const KEY = 'sb_publishable_TG0bGVkXJtHTmn2-OJsgfQ_x7ot9-i2';
   let started = false, shownDay = null;
@@ -440,6 +440,20 @@ if (radiclePack) {
   const daysBetween = (a, b) => {
     const x = a.split('-').map(Number), y = b.split('-').map(Number);
     return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 86400000);
+  };
+
+  // Frame the camera so the pack is exactly as tall as the column (the viewer is 24% taller than that, leaving room
+  // to rotate). model-viewer's field of view is vertical, so the distance depends only on the pack's height:
+  // 1.87x the model height fills the viewer's height, and the viewer is 1.24x the column.
+  const fitPack = () => {
+    const dims = viewer.model && viewer.getDimensions();
+    if (!dims || !dims.y) return;
+    const r = (dims.y * 1.87 * 0.985 * 1.24).toFixed(1) + 'm';
+    homeOrbit = '0deg 80deg ' + r;
+    viewer.minCameraOrbit = '-180deg 55deg ' + r;
+    viewer.maxCameraOrbit = '180deg 110deg ' + r;
+    viewer.cameraOrbit = homeOrbit;
+    if (viewer.jumpCameraToGoal) viewer.jumpCameraToGoal();
   };
 
   const paintPack = async (info) => {
@@ -467,6 +481,7 @@ if (radiclePack) {
     const skin = byName('Pack_Skin_Daily');
     if (skin) skin.pbrMetallicRoughness.baseColorTexture.setTexture(await viewer.createTexture('Assets/Packs/' + variant.skin));
     viewer.pause();
+    fitPack();
     viewer.style.opacity = '';
   };
 
@@ -499,7 +514,7 @@ if (radiclePack) {
   // Let go of the pack and it eases back to the front-facing pose, like on the Radicle! page.
   let dragging = false;
   viewer.addEventListener('pointerdown', () => { dragging = true; });
-  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = HOME_ORBIT; } };
+  const snapBack = () => { if (dragging) { dragging = false; viewer.cameraOrbit = homeOrbit; } };
   window.addEventListener('pointerup', snapBack);
   window.addEventListener('pointercancel', snapBack);
 

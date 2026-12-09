@@ -175,18 +175,21 @@ h2 span { color: var(--red); }
 .forum-row time { opacity: .65; }
 .radicle .section__label { color: var(--yellow); }
 .radicle .section__head .text-link { color: var(--yellow); }
-.radicle__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; margin-top: 58px; }
+.radicle__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; }
+.radicle__grid .section__head + h2 { margin-top: 58px; }
 .radicle__grid h2 span { color: var(--blue); }
 .radicle__grid .lede { max-width: none; margin-top: 28px; color: var(--white); font-size: 20px; }
 .radicle .text-link:hover { color: var(--white); }
-.radicle__pack { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
-.radicle__info { color: var(--white); font-family: var(--mono); text-align: center; }
-.radicle__info p { margin: 0; }
-.radicle__set span { display: block; font-size: 15px; }
-.radicle__set strong { display: block; margin-top: 6px; color: var(--blue); font-size: 22px; line-height: 1.15; }
-.radicle__reset { margin: 20px 0 !important; color: var(--pink); font-size: 13px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.radicle__play { margin-top: 32px; line-height: 1.2; text-align: left; }
-.radicle__pack model-viewer { width: 100%; height: clamp(420px, 40vw, 540px); --poster-color: transparent; background: transparent; cursor: grab; transition: opacity .3s; }
+.radicle__info { margin-top: 36px; color: var(--white); font-family: var(--mono); }
+.radicle__row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 14px; }
+.radicle__label { font-size: 15px; }
+.radicle__row strong { color: var(--blue); font-size: 22px; line-height: 1.15; }
+.radicle__reset { color: var(--pink); font-size: 13px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.radicle__play { margin-top: 22px; }
+.radicle__pack { position: relative; min-height: 540px; }
+/* The viewer is 24% taller than the column (the pack renders slightly above the viewer's centre, hence the uneven split), so a rotating pack never clips; the camera in site.js is
+   framed so the pack itself is exactly the column's height (top aligned with the section number, bottom with the button). */
+.radicle__pack model-viewer { display: block; position: absolute; left: 0; right: 0; top: -10.2%; bottom: -13.9%; width: 100%; height: auto; --poster-color: transparent; background: transparent; cursor: grab; transition: opacity .3s; }
 .radicle__pack model-viewer:active { cursor: grabbing; }
 
 .blog-page, .story-page, .media-page { padding-top: 90px; padding-bottom: 120px; }
@@ -480,6 +483,7 @@ h2 span { color: var(--red); }
   .site-nav__links { gap: 12px; margin: 0 0 0 auto; font-size: 13px; }
   .site-nav__brand, .site-nav__status { display: none; }
   .about__grid, .media__intro, .forum__grid, .radicle__grid { grid-template-columns: 1fr; gap: 30px; }
+  .radicle__pack { min-height: 440px; }
   .about__grid { margin-top: 44px; }
   .about__copy { padding-top: 0; }
   .ticker { flex-wrap: wrap; margin-top: 60px; }
