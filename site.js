@@ -576,3 +576,127 @@ if (radiclePack) {
     customElements.whenDefined('model-viewer').then(load);
   }, { rootMargin: '300px 0px' }).observe(radiclePack);
 }
+
+
+// Deckbuilder section: 14 cards arc in from the right as the section scrolls into view, one after another, settle with
+// a small bounce into two fanned rows, and fly back out when scrolling up. Scroll position drives everything.
+(function () {
+  var host = document.getElementById('deckbuilder-cards');
+  var section = document.getElementById('deckbuilder');
+  if (!host || !section) return;
+
+  // Top row left to right, then bottom row left to right (Scryfall images, from the deckbuilder's card data).
+  var CARDS = [
+    ['Fireball', 'https://cards.scryfall.io/normal/front/d/a/dafb512f-536f-4f96-8440-03f1d20d8a5a.jpg?1783948315'],
+    ['Savannah', 'https://cards.scryfall.io/normal/front/5/a/5ae71290-c133-406c-8b17-9ea22b437806.jpg?1783948278'],
+    ["Jester's Cap", 'https://cards.scryfall.io/normal/front/4/7/47ac44d0-8090-4e7b-ac47-c567294f185e.jpg?1783947458'],
+    ['Counterspell', 'https://cards.scryfall.io/normal/front/7/c/7c666b4b-c4ff-40ca-9d16-c76aafebaa83.jpg?1783948580'],
+    ['Juzám Djinn', 'https://cards.scryfall.io/normal/front/3/1/31bf3f14-b5df-498b-a1bb-965885c82401.jpg?1783948387'],
+    ['Llanowar Elves', 'https://cards.scryfall.io/normal/front/f/e/fedd1b24-44ee-493a-b4db-3048ff5c760b.jpg?1783948544'],
+    ['Shivan Dragon', 'https://cards.scryfall.io/normal/front/6/9/69199dd2-dbac-4039-b4da-eb2b0671645f.jpg?1783948307'],
+    ['Time Walk', 'https://cards.scryfall.io/normal/front/a/d/ade7d00d-4e7b-46e9-ace1-63f628a589fc.jpg?1783948572'],
+    ['Tolarian Academy', 'https://cards.scryfall.io/normal/front/a/d/ad7ac9a5-340f-4509-826c-7b9416d47887.jpg?1783946296'],
+    ['Armageddon', 'https://cards.scryfall.io/normal/front/6/0/605e9a62-53e4-4771-9730-56c78237004a.jpg?1783948351'],
+    ['Mox Sapphire', 'https://cards.scryfall.io/normal/front/f/7/f7d82f1d-631e-4668-9d10-7bf0ee515267.jpg?1783948532'],
+    ['Ancestral Recall', 'https://cards.scryfall.io/normal/front/2/d/2dd41293-d7c8-4422-9f0c-b3e96350f5c9.jpg?1783948580'],
+    ['Dark Ritual', 'https://cards.scryfall.io/normal/front/c/4/c4d24ff3-315d-44cd-8c27-d8ad6972e027.jpg?1783948569'],
+    ['Black Lotus', 'https://cards.scryfall.io/normal/front/4/a/4a2e428c-dd25-484c-bbc8-2d6ce10ef42c.jpg?1783948539']
+  ];
+
+  // Final resting poses: card centre as a fraction of the column width, plus rotation in degrees.
+  var TOP_Y = [0.314, 0.280, 0.255, 0.246, 0.250, 0.270, 0.305], TOP_R = [-14, -9, -4, 0, 5, 10, 15];
+  var BOT_Y = [0.676, 0.656, 0.642, 0.638, 0.646, 0.667, 0.707], BOT_R = [-14, -9, -4, 0, 4, 7, 9];
+  var POSE = CARDS.map(function (c, i) {
+    var row = i < 7 ? 0 : 1, k = i % 7;
+    return row === 0
+      ? { x: 0.228 + 0.0887 * k, y: TOP_Y[k], r: TOP_R[k] }
+      : { x: 0.227 + 0.0945 * k, y: BOT_Y[k], r: BOT_R[k] };
+  });
+
+  var TOTAL = CARDS.length;
+  var DURATION = 0.3;                         // each card's share of the scroll range (cards overlap in time)
+  var BOUNCE = 1.1;                           // overshoot when landing (0 = none)
+  var SPIN = 60;                              // degrees each card tumbles through on the way in
+  var ARC = 0.2;                              // height of the flight arc, as a fraction of the column width
+  var els = [];
+
+  CARDS.forEach(function (c, i) {
+    var card = document.createElement('div');
+    card.className = 'deck-card';
+    card.style.zIndex = String(i + 1);
+    var img = document.createElement('img');
+    img.alt = c[0];
+    img.decoding = 'async';
+    img.draggable = false;
+    card.appendChild(img);
+    host.appendChild(card);
+    els.push({ card: card, img: img, src: c[1] });
+  });
+
+  function easeOutBack(t) {
+    var c1 = BOUNCE, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  var W = 0, cw = 0, ch = 0, offX = 0;
+  function measure() {
+    var r = host.getBoundingClientRect();
+    W = host.clientWidth;
+    cw = els[0].card.offsetWidth;
+    ch = els[0].card.offsetHeight;
+    offX = window.innerWidth - r.left + cw * 0.6;   // card's left edge just past the right side of the screen
+  }
+
+  function render(P) {
+    for (var i = 0; i < TOTAL; i++) {
+      var start = i * (1 - DURATION) / (TOTAL - 1);
+      var t = clamp((P - start) / DURATION);
+      var m = easeOutBack(t);
+      var p = POSE[i];
+      var fx = p.x * W - cw / 2, fy = p.y * W - ch / 2;
+      var x = fx + (offX - fx) * (1 - m);
+      var y = fy - ARC * W * Math.sin(Math.PI * t);
+      var r = p.r + SPIN * (1 - m);
+      els[i].card.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(2) + 'deg)';
+      els[i].card.style.visibility = t <= 0 ? 'hidden' : 'visible';
+    }
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var loaded = false;
+  function loadImages() {
+    if (loaded) return;
+    loaded = true;
+    els.forEach(function (e) { e.img.src = e.src; });
+  }
+  new IntersectionObserver(function (entries, obs) {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    loadImages();
+  }, { rootMargin: '1500px 0px' }).observe(section);
+
+  measure();
+  if (reduce) { render(1); window.addEventListener('resize', function () { measure(); render(1); }); return; }
+
+  var target = 0, current = 0, running = false;
+  function readTarget() {
+    var vh = window.innerHeight, top = section.getBoundingClientRect().top;
+    var from = vh * 0.8, to = vh * 0.05;            // section top position where the cards start / finish
+    target = clamp((from - top) / (from - to));
+  }
+  function frame() {
+    current += (target - current) * 0.14;
+    if (Math.abs(target - current) < 0.0004) current = target;
+    render(current);
+    if (current !== target) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  function onScroll() { readTarget(); kick(); }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { measure(); readTarget(); render(current); kick(); });
+  readTarget();
+  current = target;
+  render(current);
+})();
