@@ -118,8 +118,8 @@ document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
 });
 
 // Blog page: every post gets a "MOOD:" row with the real Spotify player at the top of its expanded text. The song is the
-// post's data-mood (a Spotify track link or id); a post without one gets DEFAULT_MOOD. The iframe is only created the
-// first time the post opens, so closed posts load nothing.
+// post's data-mood (a Spotify track link or id); a post without one gets DEFAULT_MOOD. The iframe only exists while the
+// post is open, so closed posts load nothing and collapsing one stops its music.
 const DEFAULT_MOOD = '4uLU6hMCjMI75M1A2tKUQC'; // Rick Astley, "Never Gonna Give You Up"
 function spotifyTrackId(value) {
   const match = String(value).match(/(?:track[/:])?([A-Za-z0-9]{22})/);
@@ -154,7 +154,11 @@ document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
     row.append(label, frame);
     placeMood(row);
   };
-  entry.addEventListener('toggle', addMood);
+  // Collapsing a post removes its player, which stops the music; reopening builds a fresh one.
+  entry.addEventListener('toggle', () => {
+    if (entry.open) addMood();
+    else entry.querySelector('.blog-entry__mood')?.remove();
+  });
   addMood();
 });
 
