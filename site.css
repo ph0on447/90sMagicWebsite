@@ -162,7 +162,7 @@ h2 span { color: var(--red); }
 .forum .section__label { color: var(--ink); }
 .forum .section__head .text-link { color: var(--ink); }
 .forum__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 10%; margin-top: 58px; }
-.forum__grid h2 span { color: var(--pink); }
+.forum__grid h2 span { color: var(--white); }
 .forum__grid .lede { max-width: none; margin-top: 28px; color: var(--white); font-size: 20px; }
 .forum-list { display: flex; flex-direction: column; border-top: 1px solid var(--white); }
 .forum-list__status { margin: 0; padding: 20px 0; color: var(--white); font: 13px/1.7 var(--mono); }
