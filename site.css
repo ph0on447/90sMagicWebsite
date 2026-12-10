@@ -191,6 +191,13 @@ h2 span { color: var(--red); }
    framed so the pack itself is exactly the column's height (top aligned with the section number, bottom with the button). */
 .radicle__pack model-viewer { display: block; position: absolute; left: 0; right: 0; top: -10.2%; bottom: -13.9%; width: 100%; height: auto; --poster-color: transparent; background: transparent; cursor: grab; transition: opacity .3s; }
 .radicle__pack model-viewer:active { cursor: grabbing; }
+.deckbuilder .section__label { color: var(--yellow); }
+.deckbuilder .section__head .text-link { color: var(--yellow); }
+.deckbuilder__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10%; }
+.deckbuilder__grid .section__head + h2 { margin-top: 58px; }
+.deckbuilder__grid h2 span { color: var(--yellow); }
+.deckbuilder__grid .lede { max-width: none; margin-top: 28px; color: var(--white); font-size: 20px; }
+.deckbuilder .text-link:hover { color: var(--white); }
 
 .blog-page, .story-page, .media-page { padding-top: 90px; padding-bottom: 120px; }
 .story-page { padding-bottom: 96px; }
