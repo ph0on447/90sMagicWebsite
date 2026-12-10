@@ -125,6 +125,17 @@ function spotifyTrackId(value) {
   const match = String(value).match(/(?:track[/:])?([A-Za-z0-9]{22})/);
   return match ? match[1] : null;
 }
+// Posts open with a right-floated GIF. Above phone width the row goes after it, so the GIF's top edge lines up with the
+// player's; on phones (the site's 720px breakpoint) the row goes first at full width, since beside the GIF it's too narrow.
+const moodPhone = matchMedia('(max-width: 720px)');
+function placeMood(row) {
+  const content = row._content;
+  const lead = [...content.children].find((child) => child !== row);
+  if (!moodPhone.matches && lead && getComputedStyle(lead).float !== 'none') {
+    if (lead.nextElementSibling !== row) lead.after(row);
+  } else if (content.firstElementChild !== row) content.prepend(row);
+}
+moodPhone.addEventListener('change', () => document.querySelectorAll('.blog-entry__mood').forEach(placeMood));
 document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
   const addMood = () => {
     const id = spotifyTrackId(entry.dataset.mood || DEFAULT_MOOD);
@@ -132,6 +143,7 @@ document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
     if (!entry.open || !id || !content || content.querySelector('.blog-entry__mood')) return;
     const row = document.createElement('div');
     row.className = 'blog-entry__mood';
+    row._content = content;
     const label = document.createElement('span');
     label.className = 'blog-entry__mood-label';
     label.textContent = 'MOOD:';
@@ -140,7 +152,7 @@ document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
     frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     frame.title = 'Spotify player: theme music for this post';
     row.append(label, frame);
-    content.prepend(row);
+    placeMood(row);
   };
   entry.addEventListener('toggle', addMood);
   addMood();
