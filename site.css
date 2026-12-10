@@ -200,7 +200,7 @@ h2 span { color: var(--red); }
 .deckbuilder .text-link:hover { color: var(--white); }
 .deckbuilder { overflow-x: clip; }
 .deckbuilder__grid { align-items: center; }
-.deckbuilder__cards { position: relative; z-index: 0; isolation: isolate; width: 100%; aspect-ratio: 1 / 1; }
+.deckbuilder__cards { position: relative; z-index: 0; isolation: isolate; width: 118%; margin-left: -18%; aspect-ratio: 1 / 1; }
 .deck-card { position: absolute; left: 0; top: 0; width: 34.3%; aspect-ratio: 488 / 680; will-change: transform; backface-visibility: hidden; border-radius: 5% / 3.6%; overflow: hidden; }
 .deck-card img { display: block; width: 100%; height: 100%; }
 
@@ -495,6 +495,7 @@ h2 span { color: var(--red); }
   .site-nav__links { gap: 12px; margin: 0 0 0 auto; font-size: 13px; }
   .site-nav__brand, .site-nav__status { display: none; }
   .about__grid, .media__intro, .forum__grid, .radicle__grid, .deckbuilder__grid { grid-template-columns: 1fr; gap: 30px; }
+  .deckbuilder__cards { width: 100%; margin-left: 0; }
   .radicle__pack { min-height: 440px; }
   .about__grid { margin-top: 44px; }
   .about__copy { padding-top: 0; }

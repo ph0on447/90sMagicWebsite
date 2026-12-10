@@ -585,8 +585,10 @@ if (radiclePack) {
   var section = document.getElementById('deckbuilder');
   if (!host || !section) return;
 
-  // Top row left to right, then bottom row left to right (Scryfall images, from the deckbuilder's card data).
-  var CARDS = [
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fixed set, shown as-is when motion is reduced. Top row left to right, then bottom row left to right.
+  var FEATURED = [
     ['Fireball', 'https://cards.scryfall.io/normal/front/d/a/dafb512f-536f-4f96-8440-03f1d20d8a5a.jpg?1783948315'],
     ['Savannah', 'https://cards.scryfall.io/normal/front/5/a/5ae71290-c133-406c-8b17-9ea22b437806.jpg?1783948278'],
     ["Jester's Cap", 'https://cards.scryfall.io/normal/front/4/7/47ac44d0-8090-4e7b-ac47-c567294f185e.jpg?1783947458'],
@@ -602,6 +604,58 @@ if (radiclePack) {
     ['Dark Ritual', 'https://cards.scryfall.io/normal/front/c/4/c4d24ff3-315d-44cd-8c27-d8ad6972e027.jpg?1783948569'],
     ['Black Lotus', 'https://cards.scryfall.io/normal/front/4/a/4a2e428c-dd25-484c-bbc8-2d6ce10ef42c.jpg?1783948539']
   ];
+
+  // Everyone else gets 14 random cards from this pool on each visit (Scryfall images, from the deckbuilder's card data).
+  var POOL = [
+    ['Underground Sea', 'https://cards.scryfall.io/normal/front/b/c/bc98d888-4af3-43a3-b035-40c651057b6e.jpg?1783948526'],
+    ['Taiga', 'https://cards.scryfall.io/normal/front/0/1/01006833-6007-4c16-9ebb-20d31c60a57a.jpg?1783948528'],
+    ['Mox Emerald', 'https://cards.scryfall.io/normal/front/a/4/a4db5af2-9caf-4493-b340-6d64021139e2.jpg?1783948533'],
+    ['Mox Jet', 'https://cards.scryfall.io/normal/front/7/0/70d6c02e-0f48-4fb0-94f3-1fc92ee1814f.jpg?1783948534'],
+    ['Mox Pearl', 'https://cards.scryfall.io/normal/front/c/8/c84e8a0e-49a7-46f6-8a37-910e32753528.jpg?1783948533'],
+    ['Mox Ruby', 'https://cards.scryfall.io/normal/front/2/1/21b7cbae-6647-4f36-b02d-5535ac88b1a6.jpg?1783948533'],
+    ['Mox Diamond', 'https://cards.scryfall.io/normal/front/2/8/28028830-83ed-45e2-b495-3b9ad9d3e988.jpg?1783946538'],
+    ['Chaos Orb', 'https://cards.scryfall.io/normal/front/7/a/7a601041-926f-40fd-8106-39099b87806f.jpg?1783948540'],
+    ['Icy Manipulator', 'https://cards.scryfall.io/normal/front/2/a/2a7cf252-1af0-4b03-89bc-8287b4052a23.jpg?1783948536'],
+    ['Sol Ring', 'https://cards.scryfall.io/normal/front/e/0/e07f656c-97b5-4147-821a-edbb49f34e19.jpg?1783948530'],
+    ['Birds of Paradise', 'https://cards.scryfall.io/normal/front/4/e/4e50454c-3927-4e7e-b4f6-7f5d5fd9b913.jpg?1783948550'],
+    ['Tsunami', 'https://cards.scryfall.io/normal/front/b/8/b8328ddc-d2d9-47d3-a98b-1a7c7b0c75a3.jpg?1783948541'],
+    ['Ancient Silverback', 'https://cards.scryfall.io/normal/front/4/9/49651dd4-a489-42d3-b4eb-51f5353b334e.jpg?1783946063'],
+    ['Scaled Wurm', 'https://cards.scryfall.io/normal/front/4/9/499cd7fa-c86c-4a5f-b36d-8160e8a6af1f.jpg?1783947472'],
+    ['Uktabi Orangutan', 'https://cards.scryfall.io/normal/front/1/0/101c7d58-43cc-4ebd-87f1-2016fbff56dd.jpg?1783946979'],
+    ['Call of the Wild', 'https://cards.scryfall.io/normal/front/a/7/a742bc7c-7f0d-4dff-b229-f16d54fe1347.jpg?1783946721'],
+    ['Hammer of Bogardan', 'https://cards.scryfall.io/normal/front/f/7/f7285f52-5df0-4f90-9cf7-a57295d90fd4.jpg?1783947076'],
+    ['Lightning Blast', 'https://cards.scryfall.io/normal/front/6/3/63fec3f9-d399-48e6-84b6-c8410c24c382.jpg?1783946627'],
+    ['Crown of Flames', 'https://cards.scryfall.io/normal/front/f/2/f2c82741-2869-41f9-82f4-6ed88756e2fd.jpg?1783946631'],
+    ['Incinerate', 'https://cards.scryfall.io/normal/front/9/c/9c3f00af-010d-4485-b8b7-47400d99c496.jpg?1783947487'],
+    ['Pyroblast', 'https://cards.scryfall.io/normal/front/c/3/c342cac5-08ae-4428-9c2c-f6c5904e54d2.jpg?1783947483'],
+    ['Dance of the Dead', 'https://cards.scryfall.io/normal/front/e/7/e7c53ba4-9956-4cd6-85ca-2d6b61a5127c.jpg?1783947505'],
+    ['Banshee', 'https://cards.scryfall.io/normal/front/6/6/66eaa7d6-48b2-4b35-a834-790edd679e0e.jpg?1783947941'],
+    ['Fallen Angel', 'https://cards.scryfall.io/normal/front/0/f/0f4174e4-0be8-49b5-8c52-22001790f6eb.jpg?1783948067'],
+    ['Yawgmoth Demon', 'https://cards.scryfall.io/normal/front/0/4/04bbd231-0d5f-4cbf-92a7-10d2c5c4b82c.jpg?1783948369'],
+    ['Demonic Tutor', 'https://cards.scryfall.io/normal/front/c/8/c8d5d6a5-6807-4a80-9460-7633dc430ee9.jpg?1783948567'],
+    ['Nightmare', 'https://cards.scryfall.io/normal/front/7/4/747d4c99-0287-4138-af13-6244f33d2e57.jpg?1783948565'],
+    ['Crusade', 'https://cards.scryfall.io/normal/front/4/b/4b9933e3-2267-4534-a1c6-c463e767480a.jpg?1783948587'],
+    ['Mesa Pegasus', 'https://cards.scryfall.io/normal/front/7/f/7ff95a24-86e9-4302-bd90-89ca96164032.jpg?1783948586'],
+    ['Serra Angel', 'https://cards.scryfall.io/normal/front/1/9/1941cf19-b1f6-4148-a1de-6d03531f2f1c.jpg?1783948583'],
+    ['Wrath of God', 'https://cards.scryfall.io/normal/front/e/5/e57404bc-44ba-4909-87da-f4a71673168d.jpg?1783948580'],
+    ['Exalted Dragon', 'https://cards.scryfall.io/normal/front/7/5/7537bab3-4bac-4b83-9ad3-dfcb4ff19d6d.jpg?1783946531'],
+    ['Avenging Angel', 'https://cards.scryfall.io/normal/front/2/8/28333138-60bc-459b-a0cd-1b7fd19c89cd.jpg?1783946669'],
+    ['Sliver Queen', 'https://cards.scryfall.io/normal/front/2/3/235c0ece-aed0-4120-99cc-5d0e28fa70ab.jpg?1783946543'],
+    ['Vigilant Drake', 'https://cards.scryfall.io/normal/front/3/7/37940486-2d7f-40d9-9c19-151b9307d374.jpg?1783946244'],
+    ['Polymorph', 'https://cards.scryfall.io/normal/front/f/b/fbae8702-a152-4c53-8a76-691a221f2475.jpg?1783947105'],
+    ['Dakkon Blackblade', 'https://cards.scryfall.io/normal/front/f/b/fbfd1278-1486-4516-8846-007ce1985ee9.jpg?1783948040'],
+    ['Lobotomy', 'https://cards.scryfall.io/normal/front/e/e/ee7ba92d-d327-4b1c-be40-708c5abb27df.jpg?1783946609'],
+    ['Underground River', 'https://cards.scryfall.io/normal/front/9/2/92369d7e-5e5a-46f9-bb31-c57d62410283.jpg?1783947450'],
+    ['Force of Will', 'https://cards.scryfall.io/normal/front/9/a/9a879b60-4381-447d-8a5a-8e0b6a1d49ca.jpg?1783947196']
+  ];
+  var CARDS = FEATURED;
+  if (!reduce) {
+    CARDS = POOL.slice();
+    for (var s = CARDS.length - 1; s > 0; s--) {
+      var j = Math.floor(Math.random() * (s + 1)), tmp = CARDS[s]; CARDS[s] = CARDS[j]; CARDS[j] = tmp;
+    }
+    CARDS = CARDS.slice(0, 14);
+  }
 
   // Final resting poses: card centre as a fraction of the column width, plus rotation in degrees.
   var TOP_Y = [0.314, 0.280, 0.255, 0.246, 0.250, 0.270, 0.305], TOP_R = [-14, -9, -4, 0, 5, 10, 15];
@@ -663,7 +717,6 @@ if (radiclePack) {
     }
   }
 
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var loaded = false;
   function loadImages() {
     if (loaded) return;
