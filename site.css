@@ -411,6 +411,11 @@ h2 span { color: var(--red); }
 .blog-entry[open] .blog-entry__toggle::before { content: "−"; }
 .blog-entry__content { padding: 0 28px 28px; }
 .blog-entry__content p + p { margin-top: 20px; }
+.blog-entry__mood { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.blog-entry__mood-label { flex: none; color: var(--pink); font: 700 13px var(--mono); letter-spacing: .12em; }
+.blog-entry--blue .blog-entry__mood-label { color: var(--white); }
+.blog-entry--pink .blog-entry__mood-label { color: var(--yellow); }
+.blog-entry__mood iframe { display: block; flex: 1 1 auto; min-width: 0; max-width: 560px; height: 80px; border: 0; border-radius: 12px; }
 .blog-entry__content p { font: 13px/1.9 var(--mono); }
 .blog-entry__content > a[data-lightbox-natural-size] { cursor: zoom-in; }
 .blog-entry__image-gallery { clear: both; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

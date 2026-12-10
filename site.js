@@ -117,6 +117,35 @@ document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
   });
 });
 
+// Blog page: every post gets a "MOOD:" row with the real Spotify player at the top of its expanded text. The song is the
+// post's data-mood (a Spotify track link or id); a post without one gets DEFAULT_MOOD. The iframe is only created the
+// first time the post opens, so closed posts load nothing.
+const DEFAULT_MOOD = '4uLU6hMCjMI75M1A2tKUQC'; // Rick Astley, "Never Gonna Give You Up"
+function spotifyTrackId(value) {
+  const match = String(value).match(/(?:track[/:])?([A-Za-z0-9]{22})/);
+  return match ? match[1] : null;
+}
+document.querySelectorAll('.blog-entries > .blog-entry').forEach((entry) => {
+  const addMood = () => {
+    const id = spotifyTrackId(entry.dataset.mood || DEFAULT_MOOD);
+    const content = entry.querySelector('.blog-entry__content');
+    if (!entry.open || !id || !content || content.querySelector('.blog-entry__mood')) return;
+    const row = document.createElement('div');
+    row.className = 'blog-entry__mood';
+    const label = document.createElement('span');
+    label.className = 'blog-entry__mood-label';
+    label.textContent = 'MOOD:';
+    const frame = document.createElement('iframe');
+    frame.src = 'https://open.spotify.com/embed/track/' + id;
+    frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    frame.title = 'Spotify player: theme music for this post';
+    row.append(label, frame);
+    content.prepend(row);
+  };
+  entry.addEventListener('toggle', addMood);
+  addMood();
+});
+
 const blogSortButton = document.querySelector('[data-blog-sort]');
 if (blogSortButton) {
   let blogNewestFirst = true;
