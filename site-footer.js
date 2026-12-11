@@ -11,7 +11,7 @@ footer.innerHTML = `
     <p>Made with lots of love, support, and many sleepless nights.</p>
   </div>
   <a href="${topHref}" class="footer__top">${topLabel} <span class="arrow arrow--n" aria-hidden="true"></span></a>
-  <p class="footer__disclaimer">'90s Magic is an unofficial fan project. It is not produced by, endorsed by, or affiliated with Wizards of the Coast. Magic: The Gathering and related names and imagery are property of Wizards of the Coast LLC.</p>
+  <p class="footer__disclaimer">'90s Magic is unofficial Fan Content permitted under the <a href="https://company.wizards.com/en/legal/fancontentpolicy" target="_blank" rel="noopener">Fan Content Policy</a>. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. &copy;Wizards of the Coast LLC.<br>Original game, code, art and writing &copy; 2026 Ian Corrigan / Wrong Way Games.</p>
 `;
 
 footerScript.before(footer);
