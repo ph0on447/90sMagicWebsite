@@ -51,6 +51,33 @@
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--yellow" id="dev-log-039" data-mood="https://open.spotify.com/track/5W3cjX2J3tjhG8zb6u0qHn">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 039</span><span>12.11.26</span></div>
+          <div class="blog-entry__row">
+            <h2>THE WEBSITE IS READY</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>Getting caught up with the dev blog and the addition of the deckbuilder and Radicle! have helped flesh out the website, but it needed another pass to get it where I want it to be before sharing it with the world. If there's nothing to do but learn about a game you (probably) can't ever play, that's kinda lame.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/14jHgfCnIG4AAAAd/athf-aqua-teen-hunger-force.gif" alt="Dancing is forbidden" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>First, I spent a couple days making some Lottie animations in After Effects from vectors I made in Figma. I had drawn some pretty terrible sketches of what I had in mind, so putting them together in Figma wasn't too difficult. For the media section on the homepage, I made an old school '90s CRT television that turns on, shows the game start screen for a few seconds, then turns back off. For the blog section, I made a cartoon version of myself typing on a laptop with headphones on, bopping around to the beat of the music. I used a free stock photo as a reference for the seated pose and head, and made the face, arms, legs, laptop, and lower torso by hand.</p>
+          <p>After staring at this bopping mini me with my Spotify playing and a shit eating grin on my face for longer than I care to admit, I decided it would be a great idea to add a little Spotify player under him on the page so people could join him (me) and bop along. I've always liked how Discord shows what you're listening to if you have your Spotify connected, so I made the same system here. If I'm listening to Spotify anywhere, it shows up live on the page and says <em>Ian's listening to (live):</em>. If I'm not, it shows <em>Ian last listened to:</em> and shows my most recently played track. If you're signed in to Spotify, you can listen to the song shown, otherwise you get a 30-second preview and a prompt to sign in.</p>
+          <p>I'm a huge music geek, so I couldn't stop there. I decided to add a mood track to each dev blog post that works the same way, but plays a fixed track. I initially didn't choose the 38 songs I wanted, and when I had Claude add the players to check/adjust their positions, he set them all to <em>Never Gonna Give You Up</em> and Rick rolled my ass. I told him I guess I had it coming, and he replied, "Yes, you did."</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--four-up" aria-label="Deck box reference and design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/Music1.jpg" data-lightbox-image><img src="Assets/Blog/Music1.jpg" alt="Record collection 1" loading="lazy"></a>
+            <a href="Assets/Blog/Music2.jpg" data-lightbox-image><img src="Assets/Blog/Music2.jpg" alt="Record collection 2" loading="lazy"></a>
+            <a href="Assets/Blog/Music3.jpg" data-lightbox-image><img src="Assets/Blog/Music3.jpg" alt="Record collection 3" loading="lazy"></a>
+            <a href="Assets/Blog/Music4.jpg" data-lightbox-image><img src="Assets/Blog/Music4.jpg" alt="Record collection 4" loading="lazy"></a>
+          </div>
+          <p>I spent some time picking out songs and adding them, then changing my mind and replacing them, then switching them back, until eventually I was happy. Some of them are funny, some of them fit the title or subject of the post, some will surely offend people's delicate sensibilities. It's all part of the '90s internet experience.</p>
+          <p>For Radicle, I added some new features that take advantage of the data that's already being logged in the back end, since the only things it currently shows are the top packs and top cards. I added a second tab for users to see their collection stats and history. It shows things like your collection's total value, how many packs you've opened, how many cards you collected, how many sets you've opened, and your play streak. You can also see all your past packs in case you want to revisit them. It compares the prices from when you opened them to their prices now and shows the difference as well.</p>
+          <p>Lastly, all this cool stuff needs some space on the homepage &ndash; right now it only has sections for about, blog, media, and the forum. I added a section for the deckbuilder that flies in 14 Magic cards from off screen as the user scrolls down the page. It picks the 14 cards randomly from a pool of 40 possible cards on every page load, so it's always a bit different. Then I made a section for Radicle using the same draggable pack model from the Radicle page.</p>
+          <p>The site is finally fully updated, covers all my current progress, gives people a decent glimpse of what I've been doing, has a couple really cool features, and I can finally stop writing about the past and get back to working on the damn game. That's what I was doing, right? Making a game?</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--blue" id="dev-log-038" data-mood="https://open.spotify.com/track/53qkkSKD3fQaZmzA2vGoo4">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 038</span><span>12.04.26</span></div>
