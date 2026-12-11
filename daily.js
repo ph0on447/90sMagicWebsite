@@ -401,6 +401,7 @@
     note.hidden = true;
     coll = res.data; collShown = 0;
     renderStats(coll.stats || {});
+    renderSets((coll.stats && coll.stats.bySet) || {});
     $('collPacks').innerHTML = '';
     renderMorePacks();
   }
@@ -425,6 +426,22 @@
     stat('Best pull', bc ? money(bc.value) : '—', bc ? bc.name + ' · ' + shortDate(bc.day) : '', true, bc);
     stat('Current streak', days(s.currentStreak || 0));
     stat('Longest streak', days(s.longestStreak || 0));
+  }
+
+  function renderSets(bySet) {
+    var ul = $('collSets'); ul.innerHTML = '';
+    var plural = function (n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); };
+    R.SET_ORDER.forEach(function (code) {
+      var s = bySet[code] || { packs: 0, cards: 0 };
+      var li = el('li', 'daily__set');
+      var sym = el('span', 'daily__set-sym');
+      sym.style.setProperty('--sym', 'url("https://svgs.scryfall.io/sets/' + code + '.svg")');
+      sym.setAttribute('aria-hidden', 'true');
+      var count = el('span', 'daily__set-count');
+      count.append(el('span', null, plural(s.packs, 'pack') + ' |'), ' ', el('span', null, plural(s.cards, 'card')));
+      li.append(sym, el('span', 'daily__set-name', setName(code)), count);
+      ul.append(li);
+    });
   }
 
   function renderMorePacks() {
