@@ -461,6 +461,9 @@ h2 span { color: var(--red); }
 .about-sec__copy p { margin: 0 0 18px; color: var(--white); font: 16px/1.85 var(--mono); }
 .about-sec__copy p:last-child { margin-bottom: 0; }
 .about-me .about-game__head { margin-bottom: 2rem; }
+.about-me__personal { text-transform: none; font-family: var(--pixel); font-size: 13px; line-height: 1.7; }
+.about-me__personal span { color: var(--yellow); }
+.about-me__personal a:hover { color: var(--blue); }
 .about-me__portrait { display: block; float: right; width: 30%; margin: 0 0 1rem 2rem; cursor: zoom-in; }
 .about-me__portrait img { width: 100%; height: auto; }
 .about-sec--fig .about-sec__body { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0; align-items: start; }
