@@ -434,11 +434,11 @@
     R.SET_ORDER.forEach(function (code) {
       var s = bySet[code] || { packs: 0, cards: 0 };
       var li = el('li', 'daily__set');
-      var sym = el('span', 'daily__set-sym');
-      sym.style.setProperty('--sym', 'url("https://svgs.scryfall.io/sets/' + code + '.svg")');
-      sym.setAttribute('aria-hidden', 'true');
+      var sym = el('img', 'daily__set-sym');
+      sym.src = 'https://svgs.scryfall.io/sets/' + code + '.svg';
+      sym.alt = ''; sym.loading = 'lazy';
       var count = el('span', 'daily__set-count');
-      count.append(el('span', null, plural(s.packs, 'pack') + ' |'), ' ', el('span', null, plural(s.cards, 'card')));
+      count.append(el('span', s.packs ? '' : 'is-zero', plural(s.packs, 'pack')), ' | ', el('span', s.cards ? '' : 'is-zero', plural(s.cards, 'card')));
       li.append(sym, el('span', 'daily__set-name', setName(code)), count);
       ul.append(li);
     });

@@ -183,13 +183,14 @@
 .daily__stat-val { display: block; margin-top: .45rem; overflow: hidden; font-family: var(--display); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1; white-space: nowrap; text-overflow: ellipsis; color: var(--yellow); }
 .daily__stat-val.is-money { color: var(--green); }
 .daily__stat small { display: block; margin-top: .4rem; overflow: hidden; font: .72rem var(--mono); white-space: nowrap; text-overflow: ellipsis; opacity: .75; }
-/* Per-set grid: the 25 Scryfall set symbols (white, via CSS mask) in rows of 5, each with its pack and card counts. */
+/* Per-set grid: the 25 Scryfall set symbols (turned white with a filter) in rows of 5, each with its pack and card counts. */
 .daily__sets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 12px; margin: 0 0 2.5rem; padding: 0; list-style: none; }
 .daily__set { min-width: 0; text-align: center; }
-.daily__set-sym { display: block; width: 44px; height: 44px; margin: 0 auto 10px; background: var(--white); -webkit-mask: var(--sym) center / contain no-repeat; mask: var(--sym) center / contain no-repeat; }
-.daily__set-name { display: block; overflow: hidden; font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
-.daily__set-count { display: block; margin-top: .3rem; font: .72rem/1.4 var(--mono); opacity: .7; }
-.daily__set-count span { white-space: nowrap; }
+.daily__set-sym { display: block; width: 44px; height: 44px; margin: 0 auto 10px; object-fit: contain; filter: brightness(0) invert(1); }
+.daily__set-name { display: block; overflow: hidden; color: var(--blue); font: 700 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.daily__set-count { display: block; margin-top: .3rem; color: var(--white); font: .72rem/1.4 var(--mono); }
+.daily__set-count span { white-space: nowrap; color: var(--green); }
+.daily__set-count span.is-zero { color: var(--red); }
 @media (max-width: 640px) {
   .daily__sets { gap: 22px 6px; }
   .daily__set-sym { width: 34px; height: 34px; }
