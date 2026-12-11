@@ -66,7 +66,13 @@
       </div>
     </section>
 
-    <p class="status-note daily__msg" id="dailyMsg" hidden></p>
+    <div class="daily__bar">
+      <p class="status-note daily__msg" id="dailyMsg" hidden></p>
+      <div class="daily__views" id="viewToggle" role="group" aria-label="Choose a view" hidden>
+        <button class="daily__view is-active" type="button" data-view="charts" aria-pressed="true">Daily charts</button>
+        <button class="daily__view" type="button" data-view="collection" aria-pressed="false">Your collection</button>
+      </div>
+    </div>
 
     <section class="daily__summary" id="summary" hidden>
       <div class="daily__result">
@@ -91,7 +97,7 @@
       <ul id="focusCards"></ul>
     </section>
 
-    <section class="daily__boards" aria-label="Today's leaderboards">
+    <section class="daily__boards" id="boards" aria-label="Today's leaderboards">
       <div class="daily__board">
         <h2>Top 25 packs today</h2>
         <ol id="boardPacks"></ol>
@@ -100,6 +106,14 @@
         <h2>Top 25 pulls today</h2>
         <ol id="boardCards"></ol>
       </div>
+    </section>
+
+    <section class="daily__collection" id="collection" aria-label="Your collection" hidden>
+      <ul class="daily__stats" id="collStats"></ul>
+      <h2>Your packs</h2>
+      <ol class="daily__history" id="collPacks"></ol>
+      <button class="daily__more" id="collMore" type="button" hidden>Show more packs</button>
+      <p class="daily__board-note" id="collNote" hidden></p>
     </section>
 
     <p class="status-note daily__note">Prices are Scryfall's USD market prices (updated daily), or Cardmarket prices converted to USD where no US price exists. Resets at midnight EST.</p>

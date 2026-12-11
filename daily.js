@@ -185,6 +185,8 @@
     $('total').textContent = '$' + total.toFixed(2);
     $('best').textContent = best ? 'Best pull: ' + best.c.name + ' (' + fmt(best.v) + ')' : '';
     mine = { total: total, best: best };
+    collStale = true;
+    if (view === 'collection') loadCollection();
     $('summary').hidden = false;
     renderBoards();
     loadBoards();
@@ -342,6 +344,149 @@
   function loadBoards() {
     return window.DailyBoards.load(serverInfo ? serverInfo.day : R.easternDate(), {}).then(function (b) { boardData = b; renderBoards(); });
   }
+
+  // ---------------------------------------------------------------- views: DAILY CHARTS / YOUR COLLECTION
+  // Signed-in players can swap the leaderboards for their own collection: lifetime stats plus every pack they've opened,
+  // newest first, each showing its value when opened and its value at the latest nightly prices (then -> now).
+  var view = 'charts', coll = null, collStale = true, collShown = 0, COLL_PAGE = 10;
+  var money = function (v) { return '$' + Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function shortDate(d) { var p = String(d).split('-'); return p[1] + '.' + p[2] + '.' + p[0].slice(2); }
+  function setName(code) { return (R.SET_NAMES && R.SET_NAMES[code]) || String(code).toUpperCase(); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function thenNow(then, now) {
+    var w = el('span', 'daily__tn');
+    w.append(el('span', 'then', money(then)));
+    var a = el('span', 'arrow arrow--e'); a.setAttribute('aria-hidden', 'true'); w.append(a);
+    var n = el('span', 'now' + (Number(now) < Number(then) - 0.004 ? ' is-down' : ''), money(now));
+    w.append(n);
+    w.setAttribute('aria-label', money(then) + ' when opened, ' + money(now) + ' now');
+    return w;
+  }
+  function hoverPreview(node, card) {
+    if (!card || !card.imgNormal) return;
+    node.addEventListener('mousemove', function (ev) { showPreview(card, ev.clientX, ev.clientY); });
+    node.addEventListener('mouseleave', hidePreview);
+  }
+
+  function setView(v) {
+    view = v;
+    document.querySelectorAll('#viewToggle [data-view]').forEach(function (b) {
+      var on = b.dataset.view === v;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    hidePreview();
+    if (v !== 'charts') closeFocus();
+    $('boards').hidden = v !== 'charts';
+    $('collection').hidden = v !== 'collection';
+    if (v === 'collection' && collStale) loadCollection();
+  }
+  function showViewToggle(signedIn) {
+    $('viewToggle').hidden = !signedIn;
+    coll = null; collStale = true;
+    if (!signedIn && view !== 'charts') setView('charts');
+  }
+
+  async function loadCollection() {
+    collStale = false;
+    var note = $('collNote');
+    if (!coll) { note.textContent = 'Loading your collection…'; note.hidden = false; }
+    var res;
+    try { res = await API.client.rpc('my_collection'); } catch (e) { res = { error: e }; }
+    if (res.error || !res.data) {
+      collStale = true;
+      note.textContent = 'Your collection could not be loaded right now.'; note.hidden = false;
+      return;
+    }
+    note.hidden = true;
+    coll = res.data; collShown = 0;
+    renderStats(coll.stats || {});
+    $('collPacks').innerHTML = '';
+    renderMorePacks();
+  }
+
+  function renderStats(s) {
+    var ul = $('collStats'); ul.innerHTML = '';
+    function stat(label, value, sub, isMoney, card) {
+      var li = el('li', 'daily__stat');
+      li.append(el('span', 'daily__stat-label', label), el('span', 'daily__stat-val' + (isMoney ? ' is-money' : ''), value));
+      if (sub) li.append(el('small', null, sub));
+      if (card) { li.classList.add('has-preview'); hoverPreview(li, card); }
+      ul.append(li);
+    }
+    var days = function (n) { return n + (n === 1 ? ' day' : ' days'); };
+    stat('Packs opened', String(s.packs || 0));
+    stat('Total cards collected', String(s.cards || 0));
+    stat('Total collection value', money(s.valueNow), 'Was ' + money(s.valueThen) + ' when opened', true);
+    stat('Sets opened', (s.sets || 0) + ' / ' + R.SET_ORDER.length);
+    var bp = s.bestPack;
+    stat('Best pack', bp ? money(bp.total) : '—', bp ? setName(bp.set) + ' · ' + shortDate(bp.day) : '', true);
+    var bc = s.bestPull;
+    stat('Best pull', bc ? money(bc.value) : '—', bc ? bc.name + ' · ' + shortDate(bc.day) : '', true, bc);
+    stat('Current streak', days(s.currentStreak || 0));
+    stat('Longest streak', days(s.longestStreak || 0));
+  }
+
+  function renderMorePacks() {
+    var list = $('collPacks'), packs = (coll && coll.packs) || [];
+    if (!packs.length) {
+      list.append(el('li', 'is-empty', "You haven't opened any packs yet. Today's pack is waiting above."));
+    }
+    packs.slice(collShown, collShown + COLL_PAGE).forEach(function (p) { list.append(packRow(p)); });
+    collShown = Math.min(packs.length, collShown + COLL_PAGE);
+    var more = $('collMore'), left = packs.length - collShown;
+    more.hidden = left <= 0;
+    more.textContent = 'Show more packs (' + left + ' left)';
+  }
+
+  function packRow(p) {
+    var li = el('li');
+    var btn = el('button', 'daily__hrow'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false');
+    btn.append(el('span', 'dt', shortDate(p.day)), el('span', 'st', setName(p.set)));
+    var bc = el('span', 'bc');
+    if (p.best) {
+      if (p.best.imgSmall) { var im = el('img'); im.src = p.best.imgSmall; im.alt = ''; im.loading = 'lazy'; bc.append(im); }
+      bc.append(el('span', null, p.best.name));
+      hoverPreview(bc, p.best);
+    }
+    btn.append(bc, thenNow(p.total, p.totalNow));
+    var box = el('div', 'daily__hcards'); box.hidden = true;
+    btn.addEventListener('click', function () { togglePack(li, btn, box, p); });
+    li.append(btn, box);
+    return li;
+  }
+
+  async function togglePack(li, btn, box, p) {
+    var open = !li.classList.contains('is-open');
+    hidePreview();
+    li.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    box.hidden = !open;
+    if (!open || box._loaded) return;
+    box._loaded = true;
+    box.textContent = 'Loading cards…';
+    var res;
+    try { res = await API.client.rpc('my_pack_cards', { p_pack_id: p.id }); } catch (e) { res = { error: e }; }
+    box.textContent = '';
+    if (res.error) { box._loaded = false; box.textContent = 'These cards could not be loaded right now.'; return; }
+    var ul = el('ul');
+    res.data.forEach(function (c) {
+      var card = { name: c.card_name, set: c.set_code, imgSmall: c.img_small, imgNormal: c.img_normal };
+      var item = el('li', c.set_code === 'lea' ? 'is-alpha' : '');
+      var img = el('img'); img.src = c.img_small; img.alt = c.card_name; img.loading = 'lazy';
+      item.append(img, el('span', 'nm', c.card_name));
+      if (Number(c.value) > 0 || Number(c.value_now) > 0) item.append(thenNow(c.value, c.value_now));
+      else item.append(el('b', null, 'no price'));
+      hoverPreview(item, card);
+      ul.append(item);
+    });
+    box.append(ul);
+  }
+
+  document.querySelectorAll('#viewToggle [data-view]').forEach(function (b) {
+    b.addEventListener('click', function () { if (view !== b.dataset.view) setView(b.dataset.view); });
+  });
+  $('collMore').addEventListener('click', renderMorePacks);
 
   // ---------------------------------------------------------------- pack camera + open sequence
   // Camera/scene constants shared with the GLB (pack-15.glb is authored in mm, read as "m").
@@ -524,6 +669,7 @@
     if (!session) {
       displayName = null; alreadyOpened = false;
       openBtn.textContent = 'Sign in with Discord';
+      showViewToggle(false);
       setMsg('Sign in with Discord to open your free pack. Discord shares your username and email with this site\'s sign-in only; only your Discord display name appears on the leaderboards.');
       return;
     }
@@ -535,6 +681,8 @@
     setMsg('Signed in as <b></b> &middot; <a href="#" id="signOut">Sign out</a>');
     $('dailyMsg').querySelector('b').textContent = displayName;
     $('signOut').addEventListener('click', function (e) { e.preventDefault(); API.signOut(); });
+    showViewToggle(true);
+    if (view === 'collection') loadCollection();
     loadBoards();
   }
 
