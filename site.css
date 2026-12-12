@@ -238,7 +238,8 @@ h2 span { color: var(--red); }
   .media-page__header h1, .blog-page__header h1 { flex-direction: row; gap: .25em; }
   .blog-page__header h1 { font-size: min(clamp(58px, 9vw, 120px), calc(min(1180px, 100vw - 100px) / 11)); }
 }
-.blog-entries { display: grid; gap: 18px; }
+.blog-entries { display: flex; flex-direction: column; gap: 18px; }
+.blog-entries.is-reversed { flex-direction: column-reverse; }
 .blog-tools { display: flex; justify-content: flex-start; margin-bottom: 22px; }
 .blog-sort { padding: 0; background: none; border: 0; color: var(--blue); font: 700 13px var(--mono); text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: color .2s, transform .2s; }
 .blog-sort .arrow { margin: 0 .1em; color: var(--white); font-size: 1.25em; line-height: 0; vertical-align: -.1em; }

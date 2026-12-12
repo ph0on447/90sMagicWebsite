@@ -167,8 +167,9 @@ if (blogSortButton) {
   let blogNewestFirst = true;
   blogSortButton.addEventListener('click', () => {
     const list = document.querySelector('.blog-entries');
-    [...list.children].reverse().forEach((entry) => list.append(entry));
+    // Flip the order with CSS: moving the posts in the DOM reloads their YouTube iframes.
     blogNewestFirst = !blogNewestFirst;
+    list.classList.toggle('is-reversed', !blogNewestFirst);
     const [first, second] = blogNewestFirst ? ['Descending', 'Ascending'] : ['Ascending', 'Descending'];
     blogSortButton.innerHTML = `${first} <span class="arrow arrow--lr" aria-hidden="true"></span> ${second}`;
     blogSortButton.setAttribute('aria-label', `Reverse post order (currently ${blogNewestFirst ? 'newest' : 'oldest'} first)`);
