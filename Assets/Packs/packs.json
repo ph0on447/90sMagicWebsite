@@ -68,5 +68,17 @@
  "6ed":{"size":15,"variants":[
     {"skin":"skins/6ed.jpg","crimp":{"color":[0.82,0.83,0.85],"metallic":1.0,"rough":0.22},"fin":{"color":[0.1413,0.6584,0.15],"metallic":0.7,"rough":0.3}}]},
  "uds":{"size":15,"variants":[
-    {"skin":"skins/uds.jpg","crimp":{"color":[0.82,0.83,0.85],"metallic":1.0,"rough":0.22},"fin":{"color":[0.807,0.2623,0.0648],"metallic":0.6,"rough":0.3}}]}
+    {"skin":"skins/uds.jpg","crimp":{"color":[0.82,0.83,0.85],"metallic":1.0,"rough":0.22},"fin":{"color":[0.807,0.2623,0.0648],"metallic":0.6,"rough":0.3}}]},
+ "var-mir":{"size":15,"variants":[
+    {"skin":"skins/var-mir.jpg","crimp":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25},"fin":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25}}]},
+ "var-ice":{"size":15,"variants":[
+    {"skin":"skins/var-ice.jpg","crimp":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25},"fin":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25}}]},
+ "var-tmp":{"size":15,"variants":[
+    {"skin":"skins/var-tmp.jpg","crimp":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25},"fin":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25}}]},
+ "var-usg":{"size":15,"variants":[
+    {"skin":"skins/var-usg.jpg","crimp":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25},"fin":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25}}]},
+ "var-classic":{"size":15,"variants":[
+    {"skin":"skins/var-classic.jpg","crimp":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25},"fin":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25}}]},
+ "var-all":{"size":15,"variants":[
+    {"skin":"skins/var-all.jpg","crimp":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25},"fin":{"color":[0.92,0.92,0.92],"metallic":0.0,"rough":0.25}}]}
 }}

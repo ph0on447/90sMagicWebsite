@@ -197,7 +197,7 @@
   async function shareResult() {
     var btn = $('shareBtn'), setName = setInfo ? setInfo.name : '';
     var total = $('total').textContent;
-    var lines = ["Radicle! | '90s MtG Pack Opener \u2013 " + (setName ? setName + ' booster' : 'Daily booster') + ': ' + total + ' value'];
+    var lines = ["Radicle! | '90s MtG Pack Opener \u2013 " + (setName ? (/^var-/.test(setInfo.code) ? setName : setName + ' booster') : 'Daily booster') + ': ' + total + ' value'];
     var pr = $('rankPack').textContent.replace(/^Your pack: /, '').trim();
     if (pr) lines.push('Pack ' + pr.replace(' today', ''));
     var best = $('best').textContent.replace(/^Best pull: /, '').trim();
@@ -419,7 +419,7 @@
     stat('Packs opened', String(s.packs || 0));
     stat('Total cards collected', String(s.cards || 0));
     stat('Total collection value', money(s.valueNow), 'Was ' + money(s.valueThen) + ' when opened', true);
-    stat('Sets opened', (s.sets || 0) + ' / ' + R.SET_ORDER.length);
+    stat('Sets opened', (s.sets || 0) + ' / ' + GRID_SETS.length);
     var bp = s.bestPack;
     stat('Best pack', bp ? money(bp.total) : '—', bp ? setName(bp.set) + ' · ' + shortDate(bp.day) : '', true);
     var bc = s.bestPull;
@@ -428,10 +428,12 @@
     stat('Longest streak', days(s.longestStreak || 0));
   }
 
+  // The collection grid only lists the 25 real sets. Variety-pack cards count toward the set they were printed in.
+  var GRID_SETS = R.SET_ORDER.filter(function (c) { return !/^var-/.test(c); });
   function renderSets(bySet) {
     var ul = $('collSets'); ul.innerHTML = '';
     var plural = function (n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); };
-    R.SET_ORDER.forEach(function (code) {
+    GRID_SETS.forEach(function (code) {
       var s = bySet[code] || { packs: 0, cards: 0 };
       var li = el('li', 'daily__set');
       var sym = el('img', 'daily__set-sym');
@@ -706,7 +708,7 @@
   // ---------------------------------------------------------------- pack model + skin for today's set
   // Three pack models (8 / 12 / 15 cards) share one open/swing/card clip; each set's skin image and crimp/fin
   // metal colours are applied at runtime from Assets/Packs/packs.json. Sets with several box-art variants
-  // rotate through them each time the 25-day cycle repeats.
+  // rotate through them each time the 31-day cycle repeats.
   function daysBetween(a, b) {
     var x = a.split('-').map(Number), y = b.split('-').map(Number);
     return Math.round((Date.UTC(y[0], y[1] - 1, y[2]) - Date.UTC(x[0], x[1] - 1, x[2])) / 86400000);
@@ -715,7 +717,7 @@
     var cfg = await fetch('Assets/Packs/packs.json').then(function (r) { return r.json(); });
     var set = cfg.sets[setInfo.code];
     if (!set) return;
-    var n = set.variants.length, cycle = Math.floor(daysBetween(serverInfo.cycleStart, serverInfo.day) / 25);
+    var n = set.variants.length, cycle = Math.floor(daysBetween(serverInfo.cycleStart, serverInfo.day) / R.SET_ORDER.length);
     var v = set.variants[((cycle % n) + n) % n];
     viewer.style.opacity = '0';
     await new Promise(function (res) {

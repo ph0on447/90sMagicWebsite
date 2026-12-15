@@ -15,12 +15,20 @@
   var SET_ORDER = ['lea', 'leb', '2ed', 'arn', 'atq', '3ed', 'leg', 'drk', 'fem', '4ed', 'ice', 'chr', 'hml',
     'all', 'mir', 'vis', '5ed', 'wth', 'tmp', 'sth', 'exo', 'usg', 'ulg', '6ed', 'uds'];
 
+  // The six variety packs follow Urza's Destiny; the daily cycle is SET_ORDER.length (31) days long.
+  // Their card pools live on the server (daily edge function).
+  var VARIETY_ORDER = ['var-mir', 'var-ice', 'var-tmp', 'var-usg', 'var-classic', 'var-all'];
+  SET_ORDER = SET_ORDER.concat(VARIETY_ORDER);
+
   var SET_NAMES = {
     lea: 'Alpha', leb: 'Beta', '2ed': 'Unlimited', arn: 'Arabian Nights', atq: 'Antiquities', '3ed': 'Revised',
     leg: 'Legends', drk: 'The Dark', fem: 'Fallen Empires', '4ed': 'Fourth Edition', ice: 'Ice Age',
     chr: 'Chronicles', hml: 'Homelands', all: 'Alliances', mir: 'Mirage', vis: 'Visions', '5ed': 'Fifth Edition',
     wth: 'Weatherlight', tmp: 'Tempest', sth: 'Stronghold', exo: 'Exodus', usg: "Urza's Saga",
-    ulg: "Urza's Legacy", '6ed': 'Sixth Edition', uds: "Urza's Destiny"
+    ulg: "Urza's Legacy", '6ed': 'Sixth Edition', uds: "Urza's Destiny",
+    'var-mir': 'Mirage Block Era Variety Pack', 'var-ice': 'The Age of Ice Variety Pack',
+    'var-tmp': 'Tempest Block Era Variety Pack', 'var-usg': "Urza's Block Era Variety Pack",
+    'var-classic': 'Classic Era Variety Pack', 'var-all': '90s Magic Total Insanity'
   };
 
   // c / u / r = slots per tier; combined = slots drawn from the merged uncommon+rare pool;
@@ -144,7 +152,7 @@
     return { rollPack: rollPack, defs: DEFS };
   }
 
-  // The set of the day: cycles Alpha -> Urza's Destiny every 25 days.
+  // The set of the day: cycles Alpha -> Total Insanity every 31 days (25 sets, then 6 variety packs).
   // Day boundaries are America/New_York midnight. `startDate` is a 'YYYY-MM-DD' string
   // (the date Alpha is the daily set).
   function easternDate(now) {
@@ -160,7 +168,7 @@
     return { code: SET_ORDER[idx], index: idx, name: SET_NAMES[SET_ORDER[idx]], date: easternDate(now) };
   }
 
-  var api = { SET_ORDER: SET_ORDER, SET_NAMES: SET_NAMES, DEFS: DEFS, create: create, isBasic: isBasic, tierOf: tierOf,
+  var api = { SET_ORDER: SET_ORDER, VARIETY_ORDER: VARIETY_ORDER, SET_NAMES: SET_NAMES, DEFS: DEFS, create: create, isBasic: isBasic, tierOf: tierOf,
     scryfallId: scryfallId, mulberry32: mulberry32, dailySet: dailySet, easternDate: easternDate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PackRoller = api;
