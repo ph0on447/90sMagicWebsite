@@ -58,6 +58,31 @@
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--pink" id="dev-log-040" data-mood="https://open.spotify.com/track/0eK2wKVi5QZFxpfk50L2LI">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 040</span><span>12.17.26</span></div>
+          <div class="blog-entry__row">
+            <h2>MAKING MAGIC</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>It admittedly took a lot longer than I anticipated to write the dev blog and finish the website, so I'm pretty stoked to get back to work on the game. It's time to revisit the whole point of this game, and get a game of Magic actually working and looking good, because right now it looks like it was designed by Helen Keller.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmsxZmUzcWppcnBrMWQxcmdoeHNmemlrejNmaXlpZno1a2Z3ZGdudCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ieREaX3VTHsqc/giphy.gif" alt="Millhouse the magician" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>The way I left it, the Magic match/play system is ultra barebones. It uses two 40-card testing decks, one red and one green, that consist of only basic lands, creatures that have no special abilities, and a couple Lava Axes in the red deck for simple direct damage to a player. All of the basics are set up and working &ndash; you and the AI can both put out one land each turn, cast creatures, attack, defend, and cast Lava Axe against the AI's life total. I had just switched my UI systems over to Unity's UI Toolkit and USS instead of the original uGUI system it was built on, and never adjusted the style of how the game looked, so all the cards are super small and illegible, there's no way to inspect anything, change the view, or interact with the game in any meaningful way.</p>
+          <p>The first thing I wanted to tackle was the play area layout looking like ass. I spent a day and a half working on 13 different mockups of the play area layout in InDesign, showing how lands, creatures, enchants, artifacts, decks, and graveyards should be arranged on screen, how the player hand should look, how the opponent's side of the table should look, where the life totals should go, how casting a spell should work, and added a couple hover zones to the top and bottom of the screen to let the player look at their hand/look at the opponent's side of the table.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--four-up" aria-label="Deck box reference and design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/MtG1.jpg" data-lightbox-image><img src="Assets/Blog/MtG1.jpg" alt="Magic play area 1" loading="lazy"></a>
+            <a href="Assets/Blog/MtG2.jpg" data-lightbox-image><img src="Assets/Blog/MtG2.jpg" alt="Hand card selected" loading="lazy"></a>
+            <a href="Assets/Blog/MtG3.jpg" data-lightbox-image><img src="Assets/Blog/MtG3.jpg" alt="Casting a spell 1" loading="lazy"></a>
+            <a href="Assets/Blog/MtG4.jpg" data-lightbox-image><img src="Assets/Blog/MtG4.jpg" alt="Casting a spell 2" loading="lazy"></a>
+          </div>
+          <p>Once the first pass was implemented, I started working on cards animating to their places, drag and drop functionality for the creatures, tapping and summoning sickness effects, buff and debuff visual treatments, and getting the preexisting gameplay mechanics around creatures and direct damage spells to work with the new layout. I play tested for a while and took note of a bunch of things the screen still needs, then worked with Claude on refining it. We spent some time adding a phase tracker with a 'next' and 'end turn' button, deciding where the stack should live/how it should work, and making many visual tweaks until I was happy.</p>
+          <p>From there, I started adding in some new combat mechanics one at a time with Claude. I chose to use the Sixth Edition rule set for the entire game to avoid having to accommodate the oddities of the old school rules and phase system, and had Claude track down the official text for them online. We added a first wave of combat mechanics for: mana burn, first strike, flying, reach (can block creatures with flying), other card-specific 'can't block'/'can't be blocked' effects, haste, rampage, flanking, trample, fear, shadow, landwalk, defender, and vigilance. Banding was its own special beast with how many technicalities the banding system uses in the game &ndash; there are regular banding creatures and creatures that band only with other creatures of a similar type, regular bands can consist of one extra non-banding creature, attackers and defenders can form bands, and it all had to factor in the other keyword effects like first strike and trample.</p>
+          <p>After a whole lot of revising, refining, animating, and play testing, creature combat is fully fleshed out and looking pretty good, at least as a working prototype. Next up will be instants and other spells beyond Lava Axe.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--yellow" id="dev-log-039" data-mood="https://open.spotify.com/track/5W3cjX2J3tjhG8zb6u0qHn">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 039</span><span>12.11.26</span></div>
