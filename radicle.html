@@ -1,12 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Z13V37WPN"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6Z13V37WPN');
+  // Google Analytics: only on the live site, so local previews don't count.
+  (function () {
+    var h = location.hostname;
+    if (h !== 'wrongwaygames.com' && h !== 'www.wrongwaygames.com') return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-6Z13V37WPN');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6Z13V37WPN';
+    document.head.appendChild(s);
+  })();
 </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

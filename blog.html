@@ -1,12 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Z13V37WPN"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6Z13V37WPN');
+  // Google Analytics: only on the live site, so local previews don't count.
+  (function () {
+    var h = location.hostname;
+    if (h !== 'wrongwaygames.com' && h !== 'www.wrongwaygames.com') return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    window.gtag = gtag;
+    gtag('js', new Date());
+    gtag('config', 'G-6Z13V37WPN');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6Z13V37WPN';
+    document.head.appendChild(s);
+  })();
 </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,13 +60,36 @@
     <section class="media-section" aria-labelledby="dev-updates-title">
         <div class="media-section__head section__head">
           <h2 class="Carolingia">Development Updates</h2>
-          <p class="status-note"><span aria-hidden="true"></span> Updated: <time data-updated>12.02.26</time></p>
+          <p class="status-note"><span aria-hidden="true"></span> Updated: <time data-updated>12.23.26</time></p>
         </div>
         <div class="blog-tools">
           <button type="button" class="blog-sort" data-blog-sort aria-label="Reverse post order (currently newest first)">Descending <span class="arrow arrow--lr" aria-hidden="true"></span> Ascending</button>
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--blue" id="dev-log-041" data-mood="https://open.spotify.com/track/0GematrDvLx1cEh5tTZY4Y">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 041</span><span>12.23.26</span></div>
+          <div class="blog-entry__row">
+            <h2>THE CLAUS MAN COMETH</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>Progress on the Magic engine has been slow and steady over the past several days working on the project on and off, since the holidays are upon us and all that. I also want to take the engine one mechanic at a time to make sure it's not a bug riddled AI slop mess. I'm sure someone could dump tokens into making the engine pretty fast, but I don't trust peoples' "do it all and make no mistakes" approach for something so complex.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOGF2eGVrMjU1bmhlN2xlN3YyeXd4MG9oaXA3bGt1dmkzM3RueDA1YyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/H7qJu9K1ankmHBamlW/giphy.gif" alt="Guten Krampus nacht" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>I spent a few days working through the instant pool with Claude and play testing each group of spells as we went along. I had to keep catching things like issues where the table might be facing the wrong view during an event or action, cards having multiple possible effects to choose from, and dealing with how each type of effect should animate. There were a lot of stack order issues to sort out as well when it comes to giving the player response windows to act on their opponent's actions. Having too many pauses to respond or turning the table too many times makes the game hard to play.</p>
+          <p>We managed to work through and test a lot of spell effects, like effects that make a player pay more (unless-pay counters), damage prevention and regeneration, activated abilities on spells, the AI's ability to use them and respond to their use, and most of the counter spells. We left many of the instants still unfinished, since many depend on other mechanics that still need to be built.</p>
+          <p>After that, we spent the last few days working on auras and enchantments using the same approach, working in small batches and testing/refining them before moving on. Right now, 117 of the 253 auras in the game are implemented, tested, and working together nicely. I had Claude take some time to run thousands of AI vs AI soak tests alongside my own playtesting for each batch of cards. Pretty much immediately after that happened, Opus and Sonnet 5.6 dropped with some usage bonuses to try them out, so I switched over to Opus 5.6 high and had it fully evaluate the Magic engine so far, and told it to run soak tests designed to create complex scenarios and interactions between all the different abilities in the game. It worked for almost two hours running thousands of soak tests trying to get the game to break the rules. It came back with some minor bugs and some fixes about further optimizing how many times the table turns or when/why things animate.</p>
+          <div class="blog-entry__image-gallery blog-entry__image-gallery--three-up" aria-label="Booster box design images" style="margin-bottom: 1.5rem;">
+            <a href="Assets/Blog/Booster_Custom1.jpg" data-lightbox-image><img src="Assets/Blog/Booster_Custom1.jpg" alt="Custom Radicle boosters front" loading="lazy"></a>
+            <a href="Assets/Blog/Booster_Custom2.jpg" data-lightbox-image><img src="Assets/Blog/Booster_Custom2.jpg" alt="Custom Radicle boosters back" loading="lazy"></a>
+            <a href="Assets/Blog/Booster_Custom3.jpg" data-lightbox-image><img src="Assets/Blog/Booster_Custom3.jpg" alt="Custom Radicle boosters opened" loading="lazy"></a>
+          </div>
+          <p>Besides the engine work, my friend and I have been testing Radicle! for a full cycle of packs now, which was only 25 days. I spent some time in InDesign making some custom old school booster packs with multiple sets inside each one to push the total up to 31 days worth of content.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--pink" id="dev-log-040" data-mood="https://open.spotify.com/track/0eK2wKVi5QZFxpfk50L2LI">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 040</span><span>12.17.26</span></div>
