@@ -67,6 +67,24 @@
         </div>
         <div class="blog-entries">
       
+      <details class="blog-entry blog-entry--yellow" id="dev-log-042" data-mood="https://open.spotify.com/track/4ESehe6SGYiuGotBylHlse">
+        <summary>
+          <div class="blog-entry__meta"><span>Dev log 042</span><span>12.28.26</span></div>
+          <div class="blog-entry__row">
+            <h2>AURA FARMING</h2>
+            <span class="blog-entry__toggle" aria-hidden="true">Expand entry</span>
+          </div>
+          <p>Now that Santa has come and gone and hooked it up with some sweet new socks and underwear, I can really focus back up on the Magic engine. Since I successfully managed to avoid getting stuffed into Krampus' drowning tub, I decided to try to finish the engine's remaining auras.</p>
+        </summary>
+        <div class="blog-entry__content">
+          <img src="https://media1.tenor.com/m/iiVhExWubzAAAAAd/shang-tsung-mortal-kombat.gif" alt="Shang Tsung aura farming" width="40%" height="auto" style="margin-bottom: 1rem; float: right; margin-left: 1rem;">
+          <p>It took days of going back and forth with Claude on batches of auras and then play testing them and revising them as needed. I definitely noticed a difference switching from Sonnet 5.5 medium to Opus 5.6 high, with far fewer issues needing my attention than earlier in the process. Over the course of the last few days, I only really had to correct a few small issues with whether or not an ability would turn the table or not, a couple z-index types of issues where certain cards might be overlapping each other incorrectly, and deciding how a mechanic should look. Claude caught way more ways to make the table turning more efficient and made far fewer card interaction errors in each batch.</p>
+          <p>Once we reached a batch of auras about creatures in graveyards, I realized I hadn't designed a way to browse them yet, and spent some time figuring out a simple system that lets you click on either one of them to show all the cards in each one splayed out from left to right across the screen. I also wound up making it so cards in the stack that have cards like enchantments on them show those enchantments and the correct power/toughness if it's been modified by auras, since until now it's only shown the original card and values. There were some other auras that forced me to make other minor visual calls, like adding shield icons to things with regenerate, or adding a transparent effect to phased cards.</p>
+          <a href="Assets/Blog/MtG_Graveyard.jpg" data-lightbox-image data-lightbox-natural-size><img src="Assets/Blog/MtG_Graveyard.jpg" alt="Graveyard view" style="width: 100%; margin: 1.5em 0; border: 2px solid white;"></a>
+          <p>All 253 auras are playable now, and through all of Claude's testing and my play testing, they all interact together correctly. By the end, Claude made 1,201 scripted rules checks he measured them against in overhead tests, ran thousands of AI vs AI soak matches, and played dozens, if not hundreds, of games in-engine to test it all on multiple levels. I play tested each type of card in every batch along the way, and played more Magic in the past week or two than I have in the past 20+ years of my life. Now that auras are finished, a lot of other incomplete card groups can get further fleshed out, like creatures and instants that depend on auras.</p>
+        </div>
+      </details>
+
       <details class="blog-entry blog-entry--blue" id="dev-log-041" data-mood="https://open.spotify.com/track/0GematrDvLx1cEh5tTZY4Y">
         <summary>
           <div class="blog-entry__meta"><span>Dev log 041</span><span>12.23.26</span></div>
