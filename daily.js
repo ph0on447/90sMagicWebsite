@@ -759,6 +759,24 @@
     loadBoards();
   }
 
+  // Card art comes from Scryfall's CDN, which occasionally fails for a while on some files. When an image fails:
+  // retry once with a cache-busting parameter, then try the other size, then hide it (no broken-image icon).
+  document.addEventListener('error', function (e) {
+    var img = e.target;
+    if (!img || img.tagName !== 'IMG' || (img.src || '').indexOf('cards.scryfall.io') < 0) return;
+    var cur = img.src, st = img._rt;
+    if (!st || st.cur !== cur) st = img._rt = { n: 0, base: cur.replace(/[?&]r=\d+$/, '') };
+    st.n++;
+    var next = null;
+    if (st.n === 1) next = st.base + (st.base.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+    else if (st.n === 2) next = st.base.indexOf('/small/') > -1 ? st.base.replace('/small/', '/normal/') : st.base.replace('/normal/', '/small/');
+    if (next) { st.cur = next; setTimeout(function () { img.src = next; }, st.n === 1 ? 1500 : 0); }
+    else img.style.visibility = 'hidden';
+  }, true);
+  document.addEventListener('load', function (e) {
+    if (e.target && e.target.tagName === 'IMG' && e.target._rt) e.target.style.visibility = '';
+  }, true);
+
   window.addEventListener('resize', function () { if (revealed && !$('reveal').hidden) layout(); });
   openBtn.addEventListener('click', openPack);
   $('cardBtn').addEventListener('click', onCardClick);
